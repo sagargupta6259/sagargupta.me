@@ -1,0 +1,183 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Menu, Terminal, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { portfolioConfig } from "@/data/portfolio";
+
+export function Navbar() {
+  const [activeSection, setActiveSection] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = portfolioConfig.navigation.map((item) =>
+      item.href.replace("#", "")
+    );
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const navLinks = portfolioConfig.navigation.filter(
+    (item) => item.href !== "#contact"
+  );
+
+  return (
+    <header
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        scrolled
+          ? "border-b border-white/[0.08] bg-[#050507]/80 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+      >
+        <a
+          href="#home"
+          className="group inline-flex items-center gap-2.5 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/30 bg-[#0d131f] text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.16)] transition-transform duration-200 group-hover:scale-105">
+            <Terminal className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <span className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-tight text-white sm:text-base">
+            {portfolioConfig.profile.name.split(" ")[0]}
+            <span className="text-cyan-400">.dev</span>
+          </span>
+        </a>
+
+        {/* Desktop navigation */}
+        <div className="hidden items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.03] p-1 md:flex">
+          {navLinks.map((item) => {
+            const id = item.href.replace("#", "");
+            const isActive = activeSection === id;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                  isActive
+                    ? "text-white"
+                    : "text-slate-400 hover:text-slate-100"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="navActivePill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-full border border-cyan-400/25 bg-cyan-400/10"
+                  />
+                )}
+                {item.label}
+              </a>
+            );
+          })}
+        </div>
+
+        {/* Highlighted Contact CTA + Mobile toggle */}
+        <div className="flex items-center gap-3">
+          <a
+            href="#contact"
+            className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.28)] transition-all duration-200 hover:scale-[1.03] hover:shadow-[0_0_32px_rgba(34,211,238,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 md:inline-flex"
+          >
+            Contact
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 transition-colors hover:border-cyan-400/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 md:hidden"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Menu Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            id="mobile-nav-menu"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="overflow-hidden border-b border-white/[0.08] bg-[#070a10]/95 backdrop-blur-xl md:hidden"
+          >
+            <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
+              {portfolioConfig.navigation.map((item) => {
+                const id = item.href.replace("#", "");
+                const isActive = activeSection === id;
+                const isContact = item.href === "#contact";
+
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                      isContact
+                        ? "mt-2 bg-gradient-to-r from-cyan-400 to-indigo-400 font-semibold text-slate-950"
+                        : isActive
+                          ? "border border-cyan-400/25 bg-cyan-400/10 text-cyan-200"
+                          : "text-slate-300 hover:bg-white/[0.04] hover:text-white"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {isContact && (
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </a>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

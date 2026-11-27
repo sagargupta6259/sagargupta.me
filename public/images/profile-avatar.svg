@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#06080d" stop-opacity="1" />
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="480" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.7" />
+    </linearGradient>
+    <linearGradient id="hoodieGrad" x1="240" y1="260" x2="240" y2="465" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="240" y1="125" x2="240" y2="255" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eab69f" />
+      <stop offset="100%" stop-color="#d4957a" />
+    </linearGradient>
+    <clipPath id="circleClip">
+      <rect x="24" y="24" width="432" height="432" rx="44" />
+    </clipPath>
+  </defs>
+
+  <rect width="480" height="480" rx="48" fill="#070a10" />
+  <rect x="24" y="24" width="432" height="432" rx="44" fill="url(#bgGlow)" />
+
+  <g clip-path="url(#circleClip)">
+    <!-- Subtle tech grid -->
+    <g stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1">
+      <path d="M24 96 H456 M24 168 H456 M24 240 H456 M24 312 H456 M24 384 H456" />
+      <path d="M96 24 V456 M168 24 V456 M240 24 V456 M312 24 V456 M384 24 V456" />
+    </g>
+
+    <!-- Ambient halo -->
+    <circle cx="240" cy="210" r="145" stroke="url(#ringGrad)" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.55" />
+    <circle cx="240" cy="210" r="118" fill="#0d1320" fill-opacity="0.65" stroke="#22d3ee" stroke-opacity="0.2" />
+
+    <!-- Stylized developer silhouette -->
+    <path d="M108 456 C116 346 168 292 240 292 C312 292 364 346 372 456 Z" fill="url(#hoodieGrad)" stroke="#334155" stroke-width="1.5" />
+    <!-- Hoodie collar & cyan accent line -->
+    <path d="M188 302 Q240 342 292 302" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    <path d="M214 334 V410 M266 334 V410" stroke="#475569" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+
+    <!-- Neck -->
+    <rect x="216" y="248" width="48" height="54" rx="20" fill="#c9896e" />
+
+    <!-- Head -->
+    <rect x="180" y="132" width="120" height="134" rx="54" fill="url(#skinGrad)" />
+
+    <!-- Hair -->
+    <path d="M174 186 C170 130 202 102 244 102 C292 102 314 134 306 184 C296 154 274 142 242 142 C210 142 186 156 174 186 Z" fill="#0f172a" />
+    <path d="M196 122 Q245 106 286 126" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Glasses (sleek dev aesthetic) -->
+    <rect x="195" y="182" width="38" height="26" rx="8" fill="#0b1120" fill-opacity="0.45" stroke="#38bdf8" stroke-width="2.2" />
+    <rect x="247" y="182" width="38" height="26" rx="8" fill="#0b1120" fill-opacity="0.45" stroke="#38bdf8" stroke-width="2.2" />
+    <line x1="233" y1="194" x2="247" y2="194" stroke="#38bdf8" stroke-width="2.2" />
+    <circle cx="214" cy="195" r="3.5" fill="#e2e8f0" />
+    <circle cx="266" cy="195" r="3.5" fill="#e2e8f0" />
+
+    <!-- Subtle confident smile -->
+    <path d="M222 230 Q240 242 258 230" stroke="#7c3e2a" stroke-width="3" stroke-linecap="round" fill="none" />
+
+    <!-- Terminal code pill overlay -->
+    <rect x="44" y="388" width="196" height="44" rx="12" fill="#090d16" fill-opacity="0.92" stroke="#22d3ee" stroke-opacity="0.35" />
+    <circle cx="64" cy="410" r="4.5" fill="#34d399" />
+    <text x="78" y="414" fill="#cbd5e1" font-family="monospace" font-size="13">&lt;FullStack /&gt;</text>
+
+    <!-- Placeholder photo indicator badge -->
+    <rect x="290" y="44" width="146" height="30" rx="15" fill="#090d16" fill-opacity="0.88" stroke="#818cf8" stroke-opacity="0.45" />
+    <text x="363" y="63" text-anchor="middle" fill="#c7d2fe" font-family="monospace" font-size="11">AVATAR PLACEHOLDER</text>
+  </g>
+
+  <rect x="24" y="24" width="432" height="432" rx="44" stroke="url(#ringGrad)" stroke-opacity="0.45" stroke-width="1.5" />
+</svg>

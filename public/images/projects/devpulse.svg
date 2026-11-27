@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <radialGradient id="dpGlow" cx="72%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28" />
+      <stop offset="60%" stop-color="#6366f1" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#070a11" stop-opacity="1" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#dpGlow)" />
+  <rect x="32" y="32" width="736" height="416" rx="20" fill="#0b101b" fill-opacity="0.9" stroke="#1e293b" stroke-width="1.5" />
+  <!-- Nav strip -->
+  <rect x="64" y="58" width="90" height="14" rx="7" fill="#22d3ee" fill-opacity="0.7" />
+  <rect x="460" y="60" width="44" height="8" rx="4" fill="#64748b" />
+  <rect x="520" y="60" width="44" height="8" rx="4" fill="#64748b" />
+  <rect x="580" y="60" width="44" height="8" rx="4" fill="#64748b" />
+  <rect x="646" y="54" width="84" height="22" rx="11" fill="#6366f1" fill-opacity="0.45" stroke="#818cf8" />
+
+  <!-- Hero preview block -->
+  <rect x="64" y="114" width="160" height="24" rx="12" fill="#064e3b" fill-opacity="0.6" stroke="#34d399" stroke-opacity="0.6" />
+  <circle cx="80" cy="126" r="4" fill="#34d399" />
+  <rect x="64" y="158" width="340" height="24" rx="6" fill="#f8fafc" opacity="0.92" />
+  <rect x="64" y="194" width="260" height="20" rx="6" fill="#22d3ee" opacity="0.75" />
+  <rect x="64" y="232" width="320" height="10" rx="5" fill="#94a3b8" opacity="0.6" />
+  <rect x="64" y="252" width="280" height="10" rx="5" fill="#94a3b8" opacity="0.45" />
+  <rect x="64" y="286" width="136" height="36" rx="10" fill="#22d3ee" />
+  <rect x="214" y="286" width="136" height="36" rx="10" fill="#111827" stroke="#334155" />
+
+  <!-- Telemetry card -->
+  <rect x="448" y="114" width="282" height="284" rx="16" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.35" />
+  <text x="472" y="146" fill="#22d3ee" font-family="monospace" font-size="12">portfolio.config.ts</text>
+  <rect x="472" y="166" width="210" height="8" rx="4" fill="#818cf8" opacity="0.6" />
+  <rect x="472" y="186" width="170" height="8" rx="4" fill="#cbd5e1" opacity="0.5" />
+  <rect x="472" y="206" width="225" height="8" rx="4" fill="#34d399" opacity="0.55" />
+  <rect x="472" y="242" width="234" height="128" rx="12" fill="#090d16" stroke="#1e293b" />
+  <path d="M492 344 L530 318 L568 326 L606 286 L644 294 L686 264" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" fill="none" />
+  <circle cx="686" cy="264" r="5" fill="#22d3ee" />
+</svg>
