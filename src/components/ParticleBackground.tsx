@@ -3,19 +3,18 @@
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 
-interface ElementalColor {
-  name: string;
+interface PaletteColor {
   rgb: string;
 }
 
-const ELEMENTS: ElementalColor[] = [
-  { name: "Anemo", rgb: "52, 211, 153" },
-  { name: "Geo", rgb: "251, 191, 36" },
-  { name: "Electro", rgb: "168, 85, 247" },
-  { name: "Dendro", rgb: "74, 222, 128" },
-  { name: "Hydro", rgb: "56, 189, 248" },
-  { name: "Pyro", rgb: "251, 113, 133" },
-  { name: "Cryo", rgb: "186, 230, 253" },
+const PINK_COSMOS_PALETTE: PaletteColor[] = [
+  { rgb: "251, 207, 232" }, // light pink (pink-200)
+  { rgb: "249, 168, 212" }, // pastel pink (pink-300)
+  { rgb: "244, 114, 182" }, // rose pink (pink-400)
+  { rgb: "253, 164, 175" }, // soft rose (rose-300)
+  { rgb: "245, 208, 254" }, // soft lavender pink (fuchsia-200)
+  { rgb: "254, 205, 211" }, // blush pink (rose-200)
+  { rgb: "255, 228, 230" }, // pale pearl pink (rose-100)
 ];
 
 interface Star {
@@ -34,7 +33,7 @@ interface FloatingParticle {
   vx: number;
   vy: number;
   size: number;
-  elementIdx: number;
+  colorIdx: number;
   phase: number;
   hasTail: boolean;
 }
@@ -47,10 +46,10 @@ interface FloatingSigil {
   speed: number;
   phase: number;
   size: number;
-  elementIdx: number;
+  colorIdx: number;
 }
 
-function drawElementSigil(
+function drawStarSigil(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -65,9 +64,9 @@ function drawElementSigil(
   ctx.rotate(rotation);
   ctx.strokeStyle = `rgba(${colorRgb}, ${alpha})`;
   ctx.fillStyle = `rgba(${colorRgb}, ${alpha * 0.22})`;
-  ctx.lineWidth = 1.35;
+  ctx.lineWidth = 1.3;
   ctx.shadowColor = `rgba(${colorRgb}, ${Math.min(1, alpha + 0.18)})`;
-  ctx.shadowBlur = 18;
+  ctx.shadowBlur = 16;
 
   ctx.beginPath();
   if (kind % 4 === 0) {
@@ -93,25 +92,20 @@ function drawElementSigil(
       ctx.lineTo(Math.cos(a) * size, Math.sin(a) * size);
     }
   } else {
-    ctx.arc(0, 0, size * 0.72, 0, Math.PI * 2);
+    ctx.arc(0, 0, size * 0.7, 0, Math.PI * 2);
   }
   ctx.fill();
   ctx.stroke();
   ctx.restore();
 }
 
-export function ParticleBackground({
-  actIndex = 2,
-}: {
-  actIndex?: number;
-}) {
+/**
+ * Full-screen fixed background animation that runs smoothly behind the Hero
+ * AND every lower section of the website as the user scrolls.
+ */
+export function AmbientCosmosBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const actRef = useRef(actIndex);
   const prefersReduced = useReducedMotion();
-
-  useEffect(() => {
-    actRef.current = actIndex;
-  }, [actIndex]);
 
   useEffect(() => {
     if (prefersReduced) return;
@@ -133,9 +127,8 @@ export function ParticleBackground({
     const startTime = performance.now();
 
     const setup = () => {
-      const parent = canvas.parentElement;
-      width = parent ? parent.clientWidth : window.innerWidth;
-      height = parent ? parent.clientHeight : window.innerHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = width * dpr;
@@ -144,7 +137,7 @@ export function ParticleBackground({
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const starCount = width < 768 ? 90 : 180;
+      const starCount = width < 768 ? 85 : 170;
       stars = Array.from({ length: starCount }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -153,79 +146,69 @@ export function ParticleBackground({
         speed: 0.45 + Math.random() * 1.3,
         depth: 0.3 + Math.random() * 0.9,
         tint:
-          i % 4 === 0
-            ? ELEMENTS[i % ELEMENTS.length].rgb
-            : "226, 232, 240",
+          i % 3 === 0
+            ? PINK_COSMOS_PALETTE[i % PINK_COSMOS_PALETTE.length].rgb
+            : "253, 242, 248",
       }));
 
-      // Spread particles evenly across the ENTIRE screen width and height
-      const particleCount = width < 768 ? 55 : 110;
+      const particleCount = width < 768 ? 50 : 96;
       particles = Array.from({ length: particleCount }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (0.18 + Math.random() * 0.38) * (i % 3 === 0 ? -1 : 1),
-        vy: -0.12 - Math.random() * 0.28,
-        size: 1.2 + Math.random() * 2.2,
-        elementIdx: i % ELEMENTS.length,
+        vx: (0.16 + Math.random() * 0.34) * (i % 3 === 0 ? -1 : 1),
+        vy: -0.1 - Math.random() * 0.24,
+        size: 1.1 + Math.random() * 2.0,
+        colorIdx: i % PINK_COSMOS_PALETTE.length,
         phase: Math.random() * Math.PI * 2,
         hasTail: i % 2 === 0,
       }));
 
-      // Place 7 elemental sigils across wide full-screen peripheral zones
       const placements: [number, number][] = [
-        [0.12, 0.2],
-        [0.86, 0.22],
-        [0.08, 0.56],
-        [0.91, 0.54],
-        [0.18, 0.82],
-        [0.82, 0.8],
-        [0.5, 0.12],
+        [0.1, 0.18],
+        [0.88, 0.2],
+        [0.07, 0.54],
+        [0.92, 0.52],
+        [0.15, 0.84],
+        [0.85, 0.82],
+        [0.5, 0.1],
       ];
       sigils = placements.map(([xFrac, yFrac], i) => ({
         xFrac,
         yFrac,
-        driftX: 28 + (i % 3) * 14,
+        driftX: 26 + (i % 3) * 14,
         driftY: 18 + (i % 2) * 12,
-        speed: 0.35 + (i % 4) * 0.1,
+        speed: 0.32 + (i % 4) * 0.08,
         phase: i * 1.1,
-        size: width < 640 ? 9 : 13,
-        elementIdx: i,
+        size: width < 640 ? 9 : 12,
+        colorIdx: i % PINK_COSMOS_PALETTE.length,
       }));
     };
 
     const onPointerMove = (e: PointerEvent) => {
       const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
       const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-      pointerX = nx * 22;
-      pointerY = ny * 14;
+      pointerX = nx * 20;
+      pointerY = ny * 12;
     };
 
     const render = (now: number) => {
       const t = (now - startTime) * 0.001;
-      const currentAct = actRef.current;
+      const scrollRatio = window.scrollY * 0.04;
 
       smoothX += (pointerX - smoothX) * 0.04;
       smoothY += (pointerY - smoothY) * 0.04;
 
       ctx.clearRect(0, 0, width, height);
 
-      const intensity =
-        currentAct === 2
-          ? 0.9
-          : currentAct === 1
-            ? 0.78
-            : currentAct === 0
-              ? 0.62
-              : 0.55;
-
-      // 1. Full-screen twinkling starfield with parallax
+      // 1. Full-screen twinkling pink-pearl stars
       for (const s of stars) {
         const twinkle =
-          0.22 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
-        const px =
-          (s.x + smoothX * s.depth + width) % width;
+          0.2 + 0.6 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+        const px = (s.x + smoothX * s.depth + width) % width;
         const py =
-          (s.y + smoothY * s.depth + height) % height;
+          ((s.y + smoothY * s.depth - scrollRatio * s.depth * 0.4) % height +
+            height) %
+          height;
 
         ctx.beginPath();
         ctx.arc(px, py, s.r, 0, Math.PI * 2);
@@ -236,60 +219,61 @@ export function ParticleBackground({
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
 
-      // 2. Wide, edge-to-edge sweeping elemental aurora waves across the ENTIRE viewport
-      const waveCount = 7;
+      // 2. Wide, edge-to-edge light-pink aurora waves across the entire viewport
+      const waveCount = 6;
       for (let w = 0; w < waveCount; w++) {
-        const elem = ELEMENTS[w];
-        const baseY = height * (0.12 + (w / (waveCount - 1)) * 0.76);
-        const amp = height * (0.045 + (w % 3) * 0.02);
-        const freq = 0.0022 + (w % 3) * 0.0007;
-        const speed = (w % 2 === 0 ? 1 : -1) * (0.45 + w * 0.07);
+        const elem = PINK_COSMOS_PALETTE[w % PINK_COSMOS_PALETTE.length];
+        const baseY = height * (0.14 + (w / (waveCount - 1)) * 0.72);
+        const amp = height * (0.04 + (w % 3) * 0.018);
+        const freq = 0.002 + (w % 3) * 0.0006;
+        const speed = (w % 2 === 0 ? 1 : -1) * (0.4 + w * 0.06);
 
         ctx.beginPath();
-        const step = Math.max(24, Math.floor(width / 36));
+        const step = Math.max(24, Math.floor(width / 34));
         for (let x = -40; x <= width + 40; x += step) {
           const y =
             baseY +
             Math.sin(x * freq + t * speed + w) * amp +
-            Math.cos(x * freq * 0.55 - t * 0.35 + w * 1.7) * (amp * 0.55) +
-            smoothY * 0.35;
+            Math.cos(x * freq * 0.55 - t * 0.3 + w * 1.5) * (amp * 0.5) +
+            smoothY * 0.3;
           if (x === -40) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
 
         const waveGrad = ctx.createLinearGradient(0, baseY, width, baseY);
         waveGrad.addColorStop(0, `rgba(${elem.rgb}, 0.02)`);
-        waveGrad.addColorStop(0.2, `rgba(${elem.rgb}, ${0.16 * intensity})`);
-        waveGrad.addColorStop(0.5, `rgba(${elem.rgb}, ${0.1 * intensity})`);
-        waveGrad.addColorStop(0.8, `rgba(${elem.rgb}, ${0.18 * intensity})`);
+        waveGrad.addColorStop(0.18, `rgba(${elem.rgb}, 0.14)`);
+        waveGrad.addColorStop(0.5, `rgba(${elem.rgb}, 0.05)`);
+        waveGrad.addColorStop(0.82, `rgba(${elem.rgb}, 0.15)`);
         waveGrad.addColorStop(1, `rgba(${elem.rgb}, 0.02)`);
 
         ctx.strokeStyle = waveGrad;
-        ctx.lineWidth = currentAct === 1 || currentAct === 2 ? 1.8 : 1.3;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
       }
 
-      // 3. Large outer cosmic halo rings spanning the screen periphery (never crowding center text)
-      const cx = width * 0.5 + smoothX * 0.5;
-      const cy = height * 0.5 + smoothY * 0.5;
-      const outerR = Math.max(width, height) * 0.44;
+      // 3. Large outer peripheral light-pink cosmic rings
+      const cx = width * 0.5 + smoothX * 0.45;
+      const cy = height * 0.5 + smoothY * 0.45;
+      const outerR = Math.max(width, height) * 0.45;
       for (let rIdx = 0; rIdx < 3; rIdx++) {
-        const radius = outerR * (0.78 + rIdx * 0.14);
-        const elem = ELEMENTS[(rIdx * 2 + currentAct) % ELEMENTS.length];
+        const radius = outerR * (0.78 + rIdx * 0.13);
+        const elem =
+          PINK_COSMOS_PALETTE[(rIdx * 2) % PINK_COSMOS_PALETTE.length];
         ctx.beginPath();
         ctx.arc(
           cx,
           cy,
           radius,
-          t * (rIdx % 2 === 0 ? 0.08 : -0.06) + rIdx,
-          t * (rIdx % 2 === 0 ? 0.08 : -0.06) + rIdx + Math.PI * 1.15
+          t * (rIdx % 2 === 0 ? 0.07 : -0.05) + rIdx,
+          t * (rIdx % 2 === 0 ? 0.07 : -0.05) + rIdx + Math.PI * 1.1
         );
-        ctx.strokeStyle = `rgba(${elem.rgb}, ${0.12 * intensity})`;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = `rgba(${elem.rgb}, 0.1)`;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
       }
 
-      // 4. Full-screen drifting particles + luminous trails & subtle constellation links
+      // 4. Full-screen drifting particles + trails + subtle constellation links
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.x += p.vx;
@@ -300,20 +284,20 @@ export function ParticleBackground({
         if (p.y < -20) p.y = height + 20;
         if (p.y > height + 20) p.y = -20;
 
-        const elem = ELEMENTS[p.elementIdx];
-        const pulse = 0.45 + 0.45 * Math.sin(t * 1.6 + p.phase);
-        const px = p.x + smoothX * 0.45;
-        const py = p.y + smoothY * 0.45;
+        const elem = PINK_COSMOS_PALETTE[p.colorIdx];
+        const pulse = 0.42 + 0.45 * Math.sin(t * 1.5 + p.phase);
+        const px = p.x + smoothX * 0.4;
+        const py = p.y + smoothY * 0.4;
 
         if (p.hasTail) {
-          const tx = px - p.vx * 22;
-          const ty = py - p.vy * 22;
+          const tx = px - p.vx * 20;
+          const ty = py - p.vy * 20;
           const tailGrad = ctx.createLinearGradient(tx, ty, px, py);
           tailGrad.addColorStop(0, `rgba(${elem.rgb}, 0)`);
-          tailGrad.addColorStop(1, `rgba(${elem.rgb}, ${0.55 * pulse * intensity})`);
+          tailGrad.addColorStop(1, `rgba(${elem.rgb}, ${0.42 * pulse})`);
           ctx.beginPath();
           ctx.strokeStyle = tailGrad;
-          ctx.lineWidth = p.size * 0.65;
+          ctx.lineWidth = p.size * 0.6;
           ctx.moveTo(tx, ty);
           ctx.lineTo(px, py);
           ctx.stroke();
@@ -321,49 +305,39 @@ export function ParticleBackground({
 
         ctx.beginPath();
         ctx.arc(px, py, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${elem.rgb}, ${0.75 * pulse * intensity})`;
+        ctx.fillStyle = `rgba(${elem.rgb}, ${0.65 * pulse})`;
         ctx.fill();
 
-        // Connect nearby particles softly across the full screen
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
-          const qx = q.x + smoothX * 0.45;
-          const qy = q.y + smoothY * 0.45;
+          const qx = q.x + smoothX * 0.4;
+          const qy = q.y + smoothY * 0.4;
           const dist = Math.hypot(px - qx, py - qy);
-          if (dist < 145) {
+          if (dist < 135) {
             ctx.beginPath();
             ctx.moveTo(px, py);
             ctx.lineTo(qx, qy);
-            ctx.strokeStyle = `rgba(${elem.rgb}, ${0.09 * (1 - dist / 145) * intensity})`;
-            ctx.lineWidth = 0.75;
+            ctx.strokeStyle = `rgba(${elem.rgb}, ${0.075 * (1 - dist / 135)})`;
+            ctx.lineWidth = 0.7;
             ctx.stroke();
           }
         }
       }
 
-      // 5. Peripheral floating elemental sigils around the full screen
+      // 5. Peripheral floating sigils across the whole screen
       for (let i = 0; i < sigils.length; i++) {
         const sg = sigils[i];
-        const elem = ELEMENTS[sg.elementIdx];
+        const elem = PINK_COSMOS_PALETTE[sg.colorIdx];
         const sx =
           width * sg.xFrac +
           Math.sin(t * sg.speed + sg.phase) * sg.driftX +
-          smoothX * 0.65;
+          smoothX * 0.6;
         const sy =
           height * sg.yFrac +
           Math.cos(t * sg.speed * 0.85 + sg.phase) * sg.driftY +
-          smoothY * 0.65;
+          smoothY * 0.6;
 
-        drawElementSigil(
-          ctx,
-          sx,
-          sy,
-          sg.size,
-          elem.rgb,
-          0.58 * intensity,
-          i,
-          t * 0.45 + i
-        );
+        drawStarSigil(ctx, sx, sy, sg.size, elem.rgb, 0.5, i, t * 0.45 + i);
       }
 
       ctx.restore();
@@ -385,118 +359,17 @@ export function ParticleBackground({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Full-viewport multi-corner nebula gradients */}
-      <div className="absolute -top-24 -left-24 h-[520px] w-[520px] rounded-full bg-cyan-500/12 blur-[150px]" />
-      <div className="absolute top-1/4 -right-24 h-[540px] w-[540px] rounded-full bg-violet-500/14 blur-[150px]" />
-      <div className="absolute -bottom-24 left-1/3 h-[460px] w-[620px] rounded-full bg-emerald-500/8 blur-[150px]" />
-      <div className="bg-grid-pattern absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_88%)]" />
+      {/* Light-pink ambient corner glows across the entire scrollable experience */}
+      <div className="absolute -top-32 -left-24 h-[540px] w-[540px] rounded-full bg-pink-300/14 blur-[155px]" />
+      <div className="absolute top-1/3 -right-24 h-[560px] w-[560px] rounded-full bg-rose-300/14 blur-[155px]" />
+      <div className="absolute -bottom-32 left-1/3 h-[500px] w-[620px] rounded-full bg-fuchsia-300/10 blur-[160px]" />
+      <div className="bg-grid-pattern absolute inset-0 opacity-35" />
 
       {!prefersReduced && (
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
       )}
-
-      {/* Soft central readability backdrop so foreground typography remains crisp */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(4,5,10,0.62)_0%,rgba(4,5,10,0.22)_58%,transparent_100%)]" />
     </div>
-  );
-}
-
-/**
- * Full-screen persistent cosmos canvas fixed behind the entire portfolio so
- * stars, subtle aurora motes, and depth continue across every section.
- */
-export function AmbientCosmosBackground() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const prefersReduced = useReducedMotion();
-
-  useEffect(() => {
-    if (prefersReduced) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let anim = 0;
-    let width = 0;
-    let height = 0;
-    let motes: {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      r: number;
-      rgb: string;
-      phase: number;
-    }[] = [];
-
-    const setup = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const count = width < 768 ? 40 : 80;
-      motes = Array.from({ length: count }, (_, i) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: -0.1 - Math.random() * 0.24,
-        r: 0.75 + Math.random() * 1.6,
-        rgb:
-          i % 2 === 0
-            ? ELEMENTS[i % ELEMENTS.length].rgb
-            : "203, 213, 225",
-        phase: Math.random() * Math.PI * 2,
-      }));
-    };
-
-    const tick = (now: number) => {
-      const t = now * 0.001;
-      ctx.clearRect(0, 0, width, height);
-
-      for (const m of motes) {
-        m.x += m.vx;
-        m.y += m.vy;
-        if (m.y < -10) {
-          m.y = height + 10;
-          m.x = Math.random() * width;
-        }
-        if (m.x < -10) m.x = width + 10;
-        if (m.x > width + 10) m.x = -10;
-
-        const alpha = 0.2 + 0.4 * (0.5 + 0.5 * Math.sin(t * 1.1 + m.phase));
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${m.rgb}, ${alpha})`;
-        ctx.fill();
-      }
-
-      anim = window.requestAnimationFrame(tick);
-    };
-
-    setup();
-    anim = window.requestAnimationFrame(tick);
-    window.addEventListener("resize", setup);
-
-    return () => {
-      window.cancelAnimationFrame(anim);
-      window.removeEventListener("resize", setup);
-    };
-  }, [prefersReduced]);
-
-  if (prefersReduced) return null;
-
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 opacity-80"
-    />
   );
 }

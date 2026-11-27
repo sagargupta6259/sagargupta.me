@@ -35,17 +35,17 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${portfolioConfig.profile.name} — Full Stack Developer & Software Engineer`,
+  title: `${portfolioConfig.profile.name} — Software Developer Intern | CSE (AI & ML)`,
   description: portfolioConfig.profile.heroSummary,
   keywords: [
     portfolioConfig.profile.name,
+    "Software Developer Intern",
+    "CSE AI ML",
     "Full Stack Developer",
-    "Software Engineer",
-    "Open Source Contributor",
-    "Next.js",
-    "TypeScript",
-    "React",
-    "C++",
+    "Mirai School of Technology",
+    "CodeChef",
+    "Codeforces",
+    "LeetCode",
     "Developer Portfolio",
   ],
   authors: [{ name: portfolioConfig.profile.name }],
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${cinzel.variable} ${jetbrainsMono.variable} dark scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#04050a] text-slate-100 selection:bg-cyan-400/25 selection:text-white">
+      <body className="min-h-screen bg-[#0a060c] text-pink-50 selection:bg-pink-300/30 selection:text-white">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

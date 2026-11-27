@@ -19,11 +19,10 @@ type FilterOption = "All" | TimelineCategory;
 
 const TIMELINE_FILTERS: FilterOption[] = [
   "All",
+  "Internship",
   "Education",
   "Experience",
-  "Internship",
-  "Open Source",
-  "Certification",
+  "Achievement",
 ];
 
 function getCategoryIcon(category: TimelineCategory) {
@@ -53,7 +52,7 @@ export function ExperienceSection() {
       : experience.items.filter((item) => item.category === filter);
 
   return (
-    <section id="experience" className="relative py-20 sm:py-28">
+    <section id="experience" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={experience.eyebrow}
@@ -62,8 +61,8 @@ export function ExperienceSection() {
         />
 
         {/* Filter Chips */}
-        <ScrollReveal className="mb-10">
-          <div className="flex flex-wrap gap-2">
+        <ScrollReveal className="mb-12">
+          <div className="flex flex-wrap gap-2.5">
             {TIMELINE_FILTERS.map((option) => {
               const active = filter === option;
               return (
@@ -71,10 +70,10 @@ export function ExperienceSection() {
                   key={option}
                   type="button"
                   onClick={() => setFilter(option)}
-                  className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:text-sm ${
+                  className={`rounded-xl border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 sm:text-sm ${
                     active
-                      ? "border-cyan-400/50 bg-cyan-400/15 text-cyan-200"
-                      : "border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-white"
+                      ? "border-pink-300/55 bg-pink-300/20 text-pink-100"
+                      : "border-pink-200/15 bg-pink-200/[0.04] text-pink-100/65 hover:border-pink-300/35 hover:text-white"
                   }`}
                 >
                   {option}
@@ -85,13 +84,13 @@ export function ExperienceSection() {
         </ScrollReveal>
 
         {/* Vertical Timeline */}
-        <div className="relative pl-6 sm:pl-10">
+        <div className="relative pl-6 sm:pl-12">
           <div
             aria-hidden="true"
-            className="absolute top-2 bottom-2 left-[11px] w-px bg-gradient-to-b from-cyan-400/60 via-indigo-400/40 to-transparent sm:left-[19px]"
+            className="absolute top-2 bottom-2 left-[11px] w-px bg-gradient-to-b from-pink-300/65 via-rose-300/45 to-transparent sm:left-[19px]"
           />
 
-          <div className="space-y-6">
+          <div className="space-y-7">
             <AnimatePresence mode="popLayout">
               {items.map((item, idx) => {
                 const Icon = getCategoryIcon(item.category);
@@ -108,35 +107,30 @@ export function ExperienceSection() {
                     {/* Timeline Node */}
                     <span
                       aria-hidden="true"
-                      className="absolute top-6 -left-6 flex h-6 w-6 items-center justify-center rounded-full border border-cyan-400/50 bg-[#070a10] text-cyan-300 shadow-[0_0_16px_rgba(34,211,238,0.35)] sm:-left-10 sm:h-10 sm:w-10"
+                      className="absolute top-7 -left-6 flex h-6 w-6 items-center justify-center rounded-full border border-pink-300/60 bg-[#140b18] text-pink-200 shadow-[0_0_16px_rgba(249,168,212,0.4)] sm:-left-12 sm:h-10 sm:w-10"
                     >
                       <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </span>
 
-                    <div className="glass-panel glass-panel-hover rounded-3xl p-6">
+                    <div className="glass-panel glass-panel-hover rounded-3xl p-7">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-0.5 font-mono text-xs text-cyan-300">
+                          <span className="rounded-full border border-pink-300/30 bg-pink-300/15 px-3 py-0.5 font-mono text-xs text-pink-200">
                             {item.category}
                           </span>
-                          {item.isPlaceholder && (
-                            <span className="rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-200">
-                              Editable Placeholder
-                            </span>
-                          )}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-slate-400">
+                        <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-pink-200/75">
                           <span className="inline-flex items-center gap-1.5">
                             <Calendar
-                              className="h-3.5 w-3.5 text-cyan-400"
+                              className="h-3.5 w-3.5 text-pink-300"
                               aria-hidden="true"
                             />
                             {item.period}
                           </span>
                           <span className="inline-flex items-center gap-1.5">
                             <MapPin
-                              className="h-3.5 w-3.5 text-indigo-400"
+                              className="h-3.5 w-3.5 text-rose-300"
                               aria-hidden="true"
                             />
                             {item.location}
@@ -144,21 +138,21 @@ export function ExperienceSection() {
                         </div>
                       </div>
 
-                      <h3 className="mt-3 font-[family-name:var(--font-display)] text-lg font-bold text-white sm:text-xl">
+                      <h3 className="mt-4 font-[family-name:var(--font-display)] text-lg font-bold text-white sm:text-xl">
                         {item.title}
                       </h3>
-                      <p className="mt-1 text-sm font-medium text-indigo-300">
+                      <p className="mt-1 text-sm font-medium text-pink-200">
                         {item.organization}
                       </p>
-                      <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                      <p className="mt-3.5 text-sm leading-relaxed text-pink-100/75">
                         {item.description}
                       </p>
 
-                      <div className="mt-4 flex flex-wrap gap-2">
+                      <div className="mt-5 flex flex-wrap gap-2">
                         {item.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-slate-300"
+                            className="rounded-lg border border-pink-200/12 bg-pink-200/[0.05] px-2.5 py-1 font-mono text-[11px] text-pink-100/85"
                           >
                             {tag}
                           </span>

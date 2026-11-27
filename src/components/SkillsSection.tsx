@@ -18,25 +18,25 @@ const ACCENT_STYLES: Record<
   SkillCategory["accent"],
   { border: string; badge: string; glow: string }
 > = {
-  cyan: {
-    border: "hover:border-cyan-400/35",
-    badge: "border-cyan-400/25 bg-cyan-400/10 text-cyan-300",
-    glow: "from-cyan-500/10",
+  pink: {
+    border: "hover:border-pink-300/45",
+    badge: "border-pink-300/30 bg-pink-300/15 text-pink-200",
+    glow: "from-pink-300/15",
   },
-  indigo: {
-    border: "hover:border-indigo-400/35",
-    badge: "border-indigo-400/25 bg-indigo-400/10 text-indigo-300",
-    glow: "from-indigo-500/10",
+  rose: {
+    border: "hover:border-rose-300/45",
+    badge: "border-rose-300/30 bg-rose-300/15 text-rose-200",
+    glow: "from-rose-300/15",
   },
-  emerald: {
-    border: "hover:border-emerald-400/35",
-    badge: "border-emerald-400/25 bg-emerald-400/10 text-emerald-300",
-    glow: "from-emerald-500/10",
+  fuchsia: {
+    border: "hover:border-fuchsia-300/45",
+    badge: "border-fuchsia-300/30 bg-fuchsia-300/15 text-fuchsia-200",
+    glow: "from-fuchsia-300/15",
   },
-  violet: {
-    border: "hover:border-violet-400/35",
-    badge: "border-violet-400/25 bg-violet-400/10 text-violet-300",
-    glow: "from-violet-500/10",
+  blush: {
+    border: "hover:border-pink-200/45",
+    badge: "border-pink-200/30 bg-pink-200/15 text-pink-100",
+    glow: "from-pink-200/15",
   },
 };
 
@@ -44,7 +44,7 @@ export function SkillsSection() {
   const { skills } = portfolioConfig;
 
   return (
-    <section id="skills" className="relative py-20 sm:py-28">
+    <section id="skills" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={skills.eyebrow}
@@ -52,17 +52,17 @@ export function SkillsSection() {
           subtitle={skills.subtitle}
         />
 
-        <ScrollReveal className="mb-8">
-          <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-slate-300">
+        <ScrollReveal className="mb-10">
+          <div className="inline-flex items-center gap-2.5 rounded-xl border border-pink-200/15 bg-pink-200/[0.05] px-4 py-2.5 text-xs text-pink-100/80">
             <SlidersHorizontal
-              className="h-3.5 w-3.5 text-cyan-400"
+              className="h-3.5 w-3.5 text-pink-300"
               aria-hidden="true"
             />
             <span>{skills.editableNotice}</span>
           </div>
         </ScrollReveal>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-7 md:grid-cols-2">
           {skills.categories.map((category, catIdx) => {
             const CatIcon = CATEGORY_ICON[category.id] ?? Code2;
             const style = ACCENT_STYLES[category.accent];
@@ -70,7 +70,7 @@ export function SkillsSection() {
             return (
               <ScrollReveal key={category.id} delay={catIdx * 0.06}>
                 <div
-                  className={`glass-panel relative h-full overflow-hidden rounded-3xl p-6 transition-colors duration-300 ${style.border}`}
+                  className={`glass-panel relative h-full overflow-hidden rounded-3xl p-7 transition-colors duration-300 ${style.border}`}
                 >
                   <div
                     aria-hidden="true"
@@ -82,7 +82,7 @@ export function SkillsSection() {
                       <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-white">
                         {category.title}
                       </h3>
-                      <p className="mt-1 text-sm text-slate-400">
+                      <p className="mt-1.5 text-sm text-pink-100/70">
                         {category.description}
                       </p>
                     </div>
@@ -93,27 +93,27 @@ export function SkillsSection() {
                     </span>
                   </div>
 
-                  <div className="relative grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="relative grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     {category.skills.map((skill) => (
                       <motion.div
                         key={skill.name}
                         whileHover={{ y: -2 }}
                         transition={{ duration: 0.18 }}
-                        className="group flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-[#080b12]/90 px-3.5 py-3 transition-colors hover:border-white/20 hover:bg-[#0d121d]"
+                        className="group flex items-center justify-between gap-3 rounded-xl border border-pink-200/10 bg-[#120a17]/90 px-4 py-3.5 transition-colors hover:border-pink-300/35 hover:bg-[#1c1023]"
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <SkillGlyph iconKey={skill.iconKey} />
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-slate-100">
+                            <p className="truncate text-sm font-semibold text-pink-50">
                               {skill.name}
                             </p>
                             {skill.proficiency ? (
-                              <p className="truncate font-mono text-[11px] text-cyan-300">
+                              <p className="truncate font-mono text-[11px] text-pink-300">
                                 {skill.proficiency}
                               </p>
                             ) : (
                               skill.focus && (
-                                <p className="truncate font-mono text-[11px] text-slate-400">
+                                <p className="truncate font-mono text-[11px] text-pink-200/60">
                                   {skill.focus}
                                 </p>
                               )

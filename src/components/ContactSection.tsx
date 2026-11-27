@@ -135,7 +135,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-28">
+    <section id="contact" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={contact.eyebrow}
@@ -143,11 +143,11 @@ export function ContactSection() {
           subtitle={contact.subtitle}
         />
 
-        <div className="grid gap-8 lg:grid-cols-12">
+        <div className="grid gap-10 lg:grid-cols-12">
           {/* Left: Direct channels */}
           <ScrollReveal className="space-y-5 lg:col-span-5">
-            <div className="glass-panel rounded-3xl p-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200">
+            <div className="glass-panel rounded-3xl p-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-pink-300/30 bg-pink-300/15 px-3.5 py-1 text-xs font-medium text-pink-200">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 {contact.responseExpectation}
               </div>
@@ -155,22 +155,22 @@ export function ContactSection() {
               <h3 className="mt-5 font-[family-name:var(--font-display)] text-xl font-bold text-white">
                 Direct Contact Channels
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              <p className="mt-2 text-sm leading-relaxed text-pink-100/75">
                 Prefer email or social platforms? Reach out directly through any
                 of the verified links below.
               </p>
 
               {/* Email box with copy button */}
-              <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#070a10] p-4">
+              <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-pink-200/15 bg-[#120a17] p-4">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="flex min-w-0 items-center gap-3 text-slate-100 hover:text-cyan-300"
+                  className="flex min-w-0 items-center gap-3 text-pink-50 hover:text-pink-200"
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-pink-300/30 bg-pink-300/15 text-pink-200">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-pink-200/70">
                       Email
                     </p>
                     <p className="truncate text-sm font-semibold">
@@ -183,12 +183,12 @@ export function ContactSection() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/40 hover:text-white"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-pink-200/20 bg-pink-200/[0.06] px-3 py-2 text-xs font-medium text-pink-100 transition-colors hover:border-pink-300/50 hover:text-white"
                 >
                   {copiedEmail ? (
                     <>
                       <Check
-                        className="h-3.5 w-3.5 text-emerald-400"
+                        className="h-3.5 w-3.5 text-pink-300"
                         aria-hidden="true"
                       />
                       Copied
@@ -203,17 +203,17 @@ export function ContactSection() {
               </div>
 
               {/* Social Links */}
-              <div className="mt-4 space-y-3">
+              <div className="mt-4 space-y-3.5">
                 {visibleSocials.map((link) => (
                   <a
                     key={link.label}
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 transition-all hover:border-cyan-400/35 hover:bg-white/[0.05]"
+                    className="group flex items-center justify-between rounded-2xl border border-pink-200/12 bg-pink-200/[0.03] p-4 transition-all hover:border-pink-300/45 hover:bg-pink-200/[0.07]"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0b101b] text-slate-300 transition-colors group-hover:border-cyan-400/30 group-hover:text-cyan-300">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-pink-200/15 bg-[#170c1d] text-pink-100 transition-colors group-hover:border-pink-300/40 group-hover:text-pink-200">
                         <SocialIcon
                           platform={link.platform}
                           className="h-4 w-4"
@@ -223,12 +223,12 @@ export function ContactSection() {
                         <p className="text-sm font-semibold text-white">
                           {link.label}
                         </p>
-                        <p className="font-mono text-xs text-slate-400">
+                        <p className="font-mono text-xs text-pink-200/65">
                           {link.handle}
                         </p>
                       </div>
                     </div>
-                    <span className="font-mono text-xs text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-cyan-300">
+                    <span className="font-mono text-xs text-pink-200/65 transition-transform group-hover:translate-x-0.5 group-hover:text-pink-200">
                       Visit →
                     </span>
                   </a>
@@ -242,12 +242,12 @@ export function ContactSection() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="glass-panel rounded-3xl p-6 sm:p-8"
+              className="glass-panel rounded-3xl p-7 sm:p-9"
             >
               <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-white">
                 Send a Message
               </h3>
-              <p className="mt-1.5 text-sm text-slate-400">
+              <p className="mt-1.5 text-sm text-pink-100/75">
                 Have an opportunity, project idea, or question? Fill out the
                 form below.
               </p>
@@ -267,11 +267,11 @@ export function ContactSection() {
                 />
               </div>
 
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <div className="mt-7 grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-pink-100/85"
                   >
                     Name
                   </label>
@@ -286,10 +286,10 @@ export function ContactSection() {
                     }
                     placeholder="Your name"
                     aria-invalid={Boolean(errors.name)}
-                    className="w-full rounded-xl border border-white/12 bg-[#070a10] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-cyan-400/60 focus:outline-none"
+                    className="w-full rounded-xl border border-pink-200/15 bg-[#120a17] px-4 py-3 text-sm text-white placeholder:text-pink-200/35 transition-colors focus:border-pink-300/60 focus:outline-none"
                   />
                   {errors.name && (
-                    <p className="mt-1.5 text-xs text-rose-400">
+                    <p className="mt-1.5 text-xs text-rose-300">
                       {errors.name}
                     </p>
                   )}
@@ -298,7 +298,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-pink-100/85"
                   >
                     Email
                   </label>
@@ -313,10 +313,10 @@ export function ContactSection() {
                     }
                     placeholder="you@example.com"
                     aria-invalid={Boolean(errors.email)}
-                    className="w-full rounded-xl border border-white/12 bg-[#070a10] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-cyan-400/60 focus:outline-none"
+                    className="w-full rounded-xl border border-pink-200/15 bg-[#120a17] px-4 py-3 text-sm text-white placeholder:text-pink-200/35 transition-colors focus:border-pink-300/60 focus:outline-none"
                   />
                   {errors.email && (
-                    <p className="mt-1.5 text-xs text-rose-400">
+                    <p className="mt-1.5 text-xs text-rose-300">
                       {errors.email}
                     </p>
                   )}
@@ -326,7 +326,7 @@ export function ContactSection() {
               <div className="mt-5">
                 <label
                   htmlFor="contact-subject"
-                  className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                  className="mb-2 block text-xs font-semibold uppercase tracking-wider text-pink-100/85"
                 >
                   Subject
                 </label>
@@ -341,10 +341,10 @@ export function ContactSection() {
                   }
                   placeholder="Internship inquiry, project collaboration, etc."
                   aria-invalid={Boolean(errors.subject)}
-                  className="w-full rounded-xl border border-white/12 bg-[#070a10] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-cyan-400/60 focus:outline-none"
+                  className="w-full rounded-xl border border-pink-200/15 bg-[#120a17] px-4 py-3 text-sm text-white placeholder:text-pink-200/35 transition-colors focus:border-pink-300/60 focus:outline-none"
                 />
                 {errors.subject && (
-                  <p className="mt-1.5 text-xs text-rose-400">
+                  <p className="mt-1.5 text-xs text-rose-300">
                     {errors.subject}
                   </p>
                 )}
@@ -353,7 +353,7 @@ export function ContactSection() {
               <div className="mt-5">
                 <label
                   htmlFor="contact-message"
-                  className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                  className="mb-2 block text-xs font-semibold uppercase tracking-wider text-pink-100/85"
                 >
                   Message
                 </label>
@@ -368,10 +368,10 @@ export function ContactSection() {
                   }
                   placeholder="Share a bit about your team, timeline, or what you'd like to build together..."
                   aria-invalid={Boolean(errors.message)}
-                  className="w-full resize-y rounded-xl border border-white/12 bg-[#070a10] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-cyan-400/60 focus:outline-none"
+                  className="w-full resize-y rounded-xl border border-pink-200/15 bg-[#120a17] px-4 py-3 text-sm text-white placeholder:text-pink-200/35 transition-colors focus:border-pink-300/60 focus:outline-none"
                 />
                 {errors.message && (
-                  <p className="mt-1.5 text-xs text-rose-400">
+                  <p className="mt-1.5 text-xs text-rose-300">
                     {errors.message}
                   </p>
                 )}
@@ -382,13 +382,13 @@ export function ContactSection() {
                   role="status"
                   className={`mt-5 flex items-start gap-2.5 rounded-xl border p-3.5 text-sm ${
                     submitFeedback.type === "success"
-                      ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"
-                      : "border-rose-400/30 bg-rose-400/10 text-rose-200"
+                      ? "border-pink-300/35 bg-pink-300/15 text-pink-100"
+                      : "border-rose-400/35 bg-rose-400/15 text-rose-100"
                   }`}
                 >
                   {submitFeedback.type === "success" && (
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-pink-200"
                       aria-hidden="true"
                     />
                   )}
@@ -396,11 +396,11 @@ export function ContactSection() {
                 </div>
               )}
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.25)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_32px_rgba(34,211,238,0.4)] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-200 via-pink-300 to-rose-300 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(249,168,212,0.3)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_0_32px_rgba(249,168,212,0.48)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? (
                     <>
@@ -422,7 +422,7 @@ export function ContactSection() {
                   href={`mailto:${profile.email}?subject=${encodeURIComponent(
                     form.subject || "Hello!"
                   )}`}
-                  className="text-xs font-medium text-slate-400 underline-offset-4 hover:text-cyan-300 hover:underline"
+                  className="text-xs font-medium text-pink-200/75 underline-offset-4 hover:text-pink-200 hover:underline"
                 >
                   Or open in default mail app
                 </a>

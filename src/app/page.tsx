@@ -9,12 +9,11 @@ import { HeroSection } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
 import { PageLoader } from "@/components/PageLoader";
 import { AmbientCosmosBackground } from "@/components/ParticleBackground";
-import { ProjectsSection } from "@/components/ProjectsSection";
 import { SkillsSection } from "@/components/SkillsSection";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-[#04050a] text-slate-100">
+    <div className="relative min-h-screen bg-[#0a060c] text-pink-50">
       <AmbientCosmosBackground />
       <PageLoader />
       <CursorSpotlight />
@@ -23,7 +22,6 @@ export default function HomePage() {
         <HeroSection />
         <AboutSection />
         <SkillsSection />
-        <ProjectsSection />
         <GitHubSection />
         <ExperienceSection />
         <AchievementsSection />

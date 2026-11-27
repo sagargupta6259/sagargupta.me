@@ -1,10 +1,3 @@
-export type ProjectCategory =
-  | "All Projects"
-  | "Web Development"
-  | "C++ / DSA"
-  | "Open Source"
-  | "Other Projects";
-
 export interface SocialLink {
   label: string;
   href: string;
@@ -15,9 +8,7 @@ export interface SocialLink {
 export interface SkillItem {
   name: string;
   iconKey: string;
-  /** Optional neutral tag (e.g. "Systems", "UI"). Leave proficiency undefined unless confirmed. */
   focus?: string;
-  /** Optional confirmed proficiency label — leave undefined to avoid unverified skill claims. */
   proficiency?: string;
 }
 
@@ -25,23 +16,8 @@ export interface SkillCategory {
   id: string;
   title: string;
   description: string;
-  accent: "cyan" | "indigo" | "emerald" | "violet";
+  accent: "pink" | "rose" | "fuchsia" | "blush";
   skills: SkillItem[];
-}
-
-export interface ProjectItem {
-  id: string;
-  title: string;
-  category: Exclude<ProjectCategory, "All Projects">;
-  shortDescription: string;
-  detailedDescription: string;
-  highlights: string[];
-  technologies: string[];
-  githubUrl: string;
-  demoUrl: string;
-  previewImage: string;
-  isSample?: boolean;
-  featured?: boolean;
 }
 
 export type TimelineCategory =
@@ -78,6 +54,7 @@ export interface AchievementItem {
   statusLabel: string;
   linkLabel: string;
   href: string;
+  external?: boolean;
   isPlaceholder?: boolean;
 }
 
@@ -95,6 +72,7 @@ export interface PortfolioConfig {
     };
     location: string;
     email: string;
+    phone: string;
     resumeUrl: string;
     resumeFileName: string;
     profileImage: string;
@@ -126,13 +104,6 @@ export interface PortfolioConfig {
     subtitle: string;
     editableNotice: string;
     categories: SkillCategory[];
-  };
-  projects: {
-    eyebrow: string;
-    heading: string;
-    subtitle: string;
-    categories: ProjectCategory[];
-    items: ProjectItem[];
   };
   github: {
     eyebrow: string;
@@ -166,35 +137,35 @@ export interface PortfolioConfig {
 }
 
 /**
- * Central portfolio configuration.
- * Update your personal info, social links, skills, projects, GitHub username,
- * experience timeline, achievements, and resume path here.
+ * Central portfolio configuration for Sagar Gupta.
+ * Edit personal details, social links, skills, timeline, and coding profiles here.
  */
 export const portfolioConfig: PortfolioConfig = {
   profile: {
     name: "Sagar Gupta",
     brandMonogram: "SG",
-    title: "Full Stack Developer | Software Engineer | Open Source Contributor",
+    title: "Software Developer Intern | CSE (AI & ML) | Full Stack Developer",
     rotatingRoles: [
       "Full Stack Developer",
-      "Software Engineer",
-      "Open Source Contributor",
-      "C++ & Problem Solver",
+      "AI & ML Engineering Student",
+      "Software Developer Intern",
+      "Competitive Programmer",
     ],
     heroHeadlinePrefix: "Hi, I'm",
     heroSummary:
-      "I design and engineer fast, accessible, and resilient web applications — combining clean full-stack architecture with strong computer science fundamentals.",
+      "Computer Science & Engineering (AI & ML) student at Mirai School of Technology and Software Engineer Intern at Yuga Yatra Retail — building AI-powered and full-stack web applications.",
     availability: {
       isAvailable: true,
-      text: "Available for Software Engineering Roles & Collaboration",
+      text: "Open to Software Developer & SDE Internship Opportunities",
     },
-    location: "India (Remote & Relocation Ready)",
-    email: "hello@sagargupta.me",
+    location: "Delhi NCR, India",
+    email: "sg6259151@gmail.com",
+    phone: "+91 7903213470",
     resumeUrl: "/resume.pdf",
     resumeFileName: "Sagar_Gupta_Resume.pdf",
-    profileImage: "/images/profile-avatar.svg",
-    aboutImage: "/images/profile-avatar.svg",
-    profileImageAlt: "Developer illustration for Sagar Gupta",
+    profileImage: "/images/sagar-profile.jpg",
+    aboutImage: "/images/sagar-profile.jpg",
+    profileImageAlt: "Portrait of Sagar Gupta",
     socialLinks: [
       {
         label: "GitHub",
@@ -210,8 +181,8 @@ export const portfolioConfig: PortfolioConfig = {
       },
       {
         label: "Email",
-        href: "mailto:hello@sagargupta.me",
-        handle: "hello@sagargupta.me",
+        href: "mailto:sg6259151@gmail.com",
+        handle: "sg6259151@gmail.com",
         platform: "email",
       },
       {
@@ -226,51 +197,63 @@ export const portfolioConfig: PortfolioConfig = {
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
     { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
     { label: "GitHub", href: "#github" },
     { label: "Experience", href: "#experience" },
+    { label: "Profiles", href: "#achievements" },
     { label: "Contact", href: "#contact" },
   ],
   about: {
     eyebrow: "01 / ABOUT ME",
-    heading: "Engineering thoughtful software from fundamentals to production.",
+    heading: "Building practical AI & web software with strong CS fundamentals.",
     personalIntro:
-      "I'm a computer science student and full-stack builder focused on turning complex ideas into crisp, dependable software. I care deeply about code clarity, responsive UI craft, and systems that feel effortless to use.",
+      "I'm Sagar Gupta, a Computer Science and Engineering student specializing in Artificial Intelligence & Machine Learning at Mirai School of Technology, based in Delhi NCR, India.",
     education:
-      "Pursuing a Bachelor of Technology (B.Tech) in Computer Science & Engineering, building strong foundations in Data Structures, Algorithms, Operating Systems, and Database Management Systems.",
+      "Pursuing B.Tech in Computer Science & Engineering (AI & ML) at Mirai School of Technology (Expected Graduation: 2029), focusing on programming, algorithms, and software engineering.",
     technicalInterests:
-      "Full-stack TypeScript web architecture (Next.js, React, Node.js), algorithmic problem solving in C++, developer tooling, and clean REST API design.",
+      "Artificial Intelligence, Machine Learning, Full-Stack Web Development, AI-powered applications like SAATHI AI, and algorithmic problem solving across CodeChef, Codeforces, and LeetCode.",
     learningJourney:
-      "Currently deepening my understanding of distributed backend patterns, PostgreSQL query optimization, automated testing, and modern accessibility standards.",
+      "Gaining hands-on exposure to AI technologies, full-stack development, and live client-based applications as a Software Engineer Intern at Yuga Yatra Retail (OPC) Pvt. Ltd.",
     careerGoals:
-      "Seeking Software Engineer / Full Stack Developer internships and full-time opportunities where I can ship meaningful products alongside experienced engineers.",
+      "Seeking Software Developer and SDE internship opportunities where I can contribute to impactful, production-grade products and grow alongside strong engineering teams.",
     passion:
-      "I love bridging design precision with engineering rigor — from tuning micro-interactions on the frontend to profiling time complexity under the hood.",
+      "Passionate about participating in hackathons (Google I/O Extended, TechSprint, ByteBuilt 1.0) and turning ideas into real, usable software.",
     quickFacts: [
-      { label: "Degree Track", value: "B.Tech in Computer Science (Placeholder)" },
-      { label: "Primary Stack", value: "Next.js, TypeScript, Node.js, C++" },
-      { label: "Environment", value: "Linux, VS Code, Git & GitHub" },
-      { label: "Focus", value: "Full-Stack Web & DSA" },
+      {
+        label: "Education",
+        value: "B.Tech CSE (AI & ML) • Mirai School of Technology (2029)",
+      },
+      {
+        label: "Current Role",
+        value: "Software Engineer Intern • Yuga Yatra Retail (OPC) Pvt. Ltd.",
+      },
+      {
+        label: "Location",
+        value: "Delhi NCR, India",
+      },
+      {
+        label: "Coding Profiles",
+        value: "CodeChef • Codeforces • LeetCode • GitHub",
+      },
     ],
   },
   skills: {
     eyebrow: "02 / TECHNICAL SKILLS",
-    heading: "A structured toolkit across systems, frontend, and backend.",
+    heading: "A structured toolkit across languages, web & engineering tools.",
     subtitle:
-      "Every technology listed below is centrally configured in src/data/portfolio.ts. No proficiency percentages or unverified expert badges are displayed unless explicitly confirmed.",
+      "All skills are centrally configured in src/data/portfolio.ts. No unverified proficiency percentages or expert claims are shown.",
     editableNotice:
-      "Editable Skill Matrix — Add, reorder, or attach verified proficiency labels in src/data/portfolio.ts",
+      "Editable Skill Matrix — Customize technologies anytime in src/data/portfolio.ts",
     categories: [
       {
         id: "languages",
         title: "Programming Languages",
-        description: "Core languages for problem solving, systems logic, and web applications.",
-        accent: "cyan",
+        description: "Core languages for problem solving, AI/ML, and software development.",
+        accent: "pink",
         skills: [
-          { name: "C", iconKey: "c", focus: "Procedural" },
-          { name: "C++", iconKey: "cpp", focus: "DSA & Systems" },
-          { name: "Java", iconKey: "java", focus: "OOP" },
-          { name: "Python", iconKey: "python", focus: "Scripting" },
+          { name: "Python", iconKey: "python", focus: "AI & Scripting" },
+          { name: "Java", iconKey: "java", focus: "OOP & DSA" },
+          { name: "C", iconKey: "c", focus: "Foundations" },
+          { name: "C++", iconKey: "cpp", focus: "Competitive DSA" },
           { name: "JavaScript", iconKey: "javascript", focus: "Web Runtime" },
           { name: "TypeScript", iconKey: "typescript", focus: "Type-Safe Web" },
         ],
@@ -279,7 +262,7 @@ export const portfolioConfig: PortfolioConfig = {
         id: "frontend",
         title: "Frontend",
         description: "Modern component-driven interfaces, styling systems, and motion.",
-        accent: "indigo",
+        accent: "rose",
         skills: [
           { name: "HTML", iconKey: "html", focus: "Semantic Markup" },
           { name: "CSS", iconKey: "css", focus: "Responsive Layout" },
@@ -290,9 +273,9 @@ export const portfolioConfig: PortfolioConfig = {
       },
       {
         id: "backend",
-        title: "Backend",
-        description: "Server-side services, API contracts, and application logic.",
-        accent: "emerald",
+        title: "Backend & AI Interests",
+        description: "Server-side services, API contracts, and AI-powered systems.",
+        accent: "fuchsia",
         skills: [
           { name: "Node.js", iconKey: "nodejs", focus: "Runtime" },
           { name: "Express.js", iconKey: "express", focus: "Web Server" },
@@ -303,7 +286,7 @@ export const portfolioConfig: PortfolioConfig = {
         id: "tools",
         title: "Tools",
         description: "Daily engineering workflow, version control, and OS tooling.",
-        accent: "violet",
+        accent: "blush",
         skills: [
           { name: "Git", iconKey: "git", focus: "Version Control" },
           { name: "GitHub", iconKey: "github", focus: "Collaboration" },
@@ -313,307 +296,177 @@ export const portfolioConfig: PortfolioConfig = {
       },
     ],
   },
-  projects: {
-    eyebrow: "03 / FEATURED PROJECTS",
-    heading: "Selected engineering work & sample builds.",
-    subtitle:
-      "Interactive sample projects demonstrating clean architecture across Web Development, C++ / DSA, Open Source, and Developer Tools. Replace URLs and entries in src/data/portfolio.ts.",
-    categories: [
-      "All Projects",
-      "Web Development",
-      "C++ / DSA",
-      "Open Source",
-      "Other Projects",
-    ],
-    items: [
-      {
-        id: "taskflow-workspace",
-        title: "TaskFlow — Collaborative Issue & Sprint Board",
-        category: "Web Development",
-        shortDescription:
-          "Full-stack Kanban & sprint planning web app featuring keyboard shortcuts, optimistic column transitions, and REST API persistence.",
-        detailedDescription:
-          "A sample full-stack task management platform built with Next.js, TypeScript, Tailwind CSS, and an Express/Node.js REST API layer. Designed around keyboard-first triage, clean state synchronization, and responsive mobile drawers.",
-        highlights: [
-          "Modular drag-and-filter issue board with priority & status tags",
-          "RESTful Express.js endpoints with structured input validation",
-          "Accessible keyboard navigation and reduced-motion friendly transitions",
-        ],
-        technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js"],
-        githubUrl: "https://github.com/sagarkumargupta/taskflow-sample",
-        demoUrl: "https://example.com/taskflow-demo",
-        previewImage: "/images/projects/taskflow.svg",
-        isSample: true,
-        featured: true,
-      },
-      {
-        id: "devpulse-portfolio",
-        title: "DevPulse — Modular Portfolio & API Starter",
-        category: "Web Development",
-        shortDescription:
-          "Config-driven developer showcase with live GitHub REST API telemetry, Framer Motion transitions, and validated contact delivery.",
-        detailedDescription:
-          "A dark-theme developer engineering showcase engineered with Next.js App Router, Tailwind CSS v4, and Framer Motion. Separates all personal data into a single typed config file for rapid customization.",
-        highlights: [
-          "Single-source TypeScript configuration for profile, skills, and projects",
-          "Live GitHub API integration with graceful fallback handling",
-          "Validated contact route supporting webhook or email provider hooks",
-        ],
-        technologies: ["React.js", "Next.js", "TypeScript", "Framer Motion", "REST APIs"],
-        githubUrl: "https://github.com/sagarkumargupta/devpulse-sample",
-        demoUrl: "https://example.com/devpulse-demo",
-        previewImage: "/images/projects/devpulse.svg",
-        isSample: true,
-        featured: true,
-      },
-      {
-        id: "graphlab-visualizer",
-        title: "GraphLab — Interactive DSA & Pathfinding Visualizer",
-        category: "C++ / DSA",
-        shortDescription:
-          "Interactive graph traversal and shortest-path explorer demonstrating BFS, DFS, Dijkstra, and A* step-by-step execution.",
-        detailedDescription:
-          "An educational algorithm visualization sandbox paired with clean C++ reference implementations. Allows stepping through visited nodes, frontier queues, and weighted edge relaxations visually.",
-        highlights: [
-          "Visualizes BFS, DFS, Dijkstra, and A* on customizable weighted grids",
-          "Play, pause, step-forward, and maze-generation controls",
-          "Paired with documented C++ reference implementations for each algorithm",
-        ],
-        technologies: ["C++", "TypeScript", "React.js", "HTML", "CSS"],
-        githubUrl: "https://github.com/sagarkumargupta/graphlab-sample",
-        demoUrl: "https://example.com/graphlab-demo",
-        previewImage: "/images/projects/graphlab.svg",
-        isSample: true,
-        featured: true,
-      },
-      {
-        id: "algovault-cpp",
-        title: "AlgoVault — Modular C++ Data Structures Library",
-        category: "C++ / DSA",
-        shortDescription:
-          "Clean, header-only C++ implementations of Segment Trees, Disjoint Set Union, Fenwick Trees, and Graph utilities with unit tests.",
-        detailedDescription:
-          "A structured C++ repository organized for algorithmic practice and interview preparation. Focuses on readable templates, edge-case coverage, and automated test verification on Linux.",
-        highlights: [
-          "Self-contained implementations of trees, heaps, tries, and DSU",
-          "Shell test runner for compiling and verifying edge cases on Linux",
-          "Documented time and space complexity notes inside each header",
-        ],
-        technologies: ["C++", "C", "Linux", "Git", "VS Code"],
-        githubUrl: "https://github.com/sagarkumargupta/algovault-cpp-sample",
-        demoUrl: "https://github.com/sagarkumargupta/algovault-cpp-sample",
-        previewImage: "/images/projects/algovault.svg",
-        isSample: true,
-        featured: false,
-      },
-      {
-        id: "openlint-cli",
-        title: "OpenLint CLI — Repo Hygiene & Starter Checker",
-        category: "Open Source",
-        shortDescription:
-          "Lightweight Node.js CLI template that audits open-source repositories for README, LICENSE, CONTRIBUTING, and CI config readiness.",
-        detailedDescription:
-          "A sample open-source developer utility built in TypeScript and Node.js to help maintainers bootstrap consistent repository standards with zero heavy dependencies.",
-        highlights: [
-          "Scans repository structure for community health files and scripts",
-          "Generates starter templates for MIT/Apache licenses and PR checklists",
-          "Clean CLI output formatted for local terminals and GitHub Actions",
-        ],
-        technologies: ["Node.js", "TypeScript", "JavaScript", "Git", "GitHub"],
-        githubUrl: "https://github.com/sagarkumargupta/openlint-cli-sample",
-        demoUrl: "https://example.com/openlint-demo",
-        previewImage: "/images/projects/openlint.svg",
-        isSample: true,
-        featured: false,
-      },
-      {
-        id: "snapnotes-kb",
-        title: "SnapNotes — Keyboard-First Study & Code Snippets",
-        category: "Other Projects",
-        shortDescription:
-          "Minimal dark-mode study notebook for organizing CS notes, shell commands, and syntax-highlighted snippets locally.",
-        detailedDescription:
-          "A lightweight personal productivity tool crafted for quick technical note-taking. Supports instant fuzzy tag filtering, local persistence, and Markdown export.",
-        highlights: [
-          "Command-palette style search across tags and code snippets",
-          "Clean Markdown preview with copy-ready code blocks",
-          "Responsive split-pane layout designed for desktop and tablet study",
-        ],
-        technologies: ["Python", "JavaScript", "Tailwind CSS", "REST APIs"],
-        githubUrl: "https://github.com/sagarkumargupta/snapnotes-sample",
-        demoUrl: "https://example.com/snapnotes-demo",
-        previewImage: "/images/projects/snapnotes.svg",
-        isSample: true,
-        featured: false,
-      },
-    ],
-  },
   github: {
-    eyebrow: "04 / GITHUB & OPEN SOURCE",
+    eyebrow: "03 / GITHUB & OPEN SOURCE",
     heading: "Live GitHub profile & public repository activity.",
     subtitle:
-      "Powered by the official GitHub REST API with graceful fallback when unconfigured or rate-limited. Update github.username in src/data/portfolio.ts anytime.",
+      "Synced directly with the official GitHub REST API for @sagargupta6259, with graceful fallback if rate-limited.",
     username: "sagargupta6259",
     openSourceHighlights: [
       {
-        title: "Clean Pull Requests & Documentation",
+        title: "SAATHI AI — Scholarship Assistant",
         description:
-          "Focused on reproducible issue reports, clear commit hygiene, and readable developer documentation.",
+          "AI-focused project designed to help students discover scholarship information and application guidance.",
       },
       {
-        title: "Developer Tooling & Web Starters",
+        title: "SubmitSafe",
         description:
-          "Sharing modular TypeScript, React, and C++ templates to help peers bootstrap projects faster.",
+          "Software project featured in portfolio — expanding documentation, stack details, and live repository links.",
       },
       {
-        title: "Continuous Public Learning",
+        title: "Public Repositories & Practice",
         description:
-          "Maintaining structured repositories for coursework, DSA implementations, and full-stack experiments.",
+          "Sharing coursework, DSA solutions, AI experiments, and full-stack web applications on GitHub.",
       },
     ],
   },
   experience: {
-    eyebrow: "05 / EXPERIENCE & EDUCATION",
-    heading: "Academic foundation, engineering practice & milestones.",
+    eyebrow: "04 / EXPERIENCE & EDUCATION",
+    heading: "Academic journey, internship & milestone timeline.",
     subtitle:
-      "Editable timeline covering education, internships, open-source work, and certifications. Replace placeholder details in src/data/portfolio.ts.",
+      "Sourced directly from your resume and configurable anytime in src/data/portfolio.ts.",
     items: [
       {
-        id: "edu-btech",
-        category: "Education",
-        title: "Bachelor of Technology (B.Tech) — Computer Science & Engineering",
-        organization: "Your University / Institute Name (Placeholder)",
-        period: "2024 – 2028 (Editable)",
+        id: "intern-yuga-yatra",
+        category: "Internship",
+        title: "Software Engineer Intern",
+        organization: "Yuga Yatra Retail (OPC) Pvt. Ltd.",
+        period: "Current",
         location: "India",
         description:
-          "Core coursework in Data Structures & Algorithms, Object-Oriented Programming, Computer Organization, Operating Systems, and Database Management Systems.",
-        tags: ["C++", "Java", "DSA", "OS", "DBMS"],
-        isPlaceholder: true,
-      },
-      {
-        id: "exp-fullstack-projects",
-        category: "Experience",
-        title: "Independent Full-Stack & Systems Builder",
-        organization: "Personal Engineering Lab",
-        period: "2025 – Present",
-        location: "Remote",
-        description:
-          "Designing and shipping full-stack Next.js, TypeScript, and Node.js applications with REST APIs, accessible component architectures, and clean responsive design.",
-        tags: ["Next.js", "TypeScript", "Node.js", "Tailwind CSS"],
+          "Gaining hands-on exposure to AI technologies, full-stack web development, and live client-based applications.",
+        tags: ["AI Technologies", "Full-Stack", "Client Applications"],
         isPlaceholder: false,
       },
       {
-        id: "intern-placeholder",
-        category: "Internship",
-        title: "Software Engineering Intern (Placeholder)",
-        organization: "Company / Startup Name",
-        period: "Summer 2026 (Add Dates)",
-        location: "Remote / Hybrid",
+        id: "edu-mirai",
+        category: "Education",
+        title: "B.Tech — Computer Science & Engineering (AI & ML)",
+        organization: "Mirai School of Technology",
+        period: "Expected Graduation: 2029",
+        location: "Delhi NCR, India",
         description:
-          "Placeholder entry ready for your internship details — add responsibilities, stack used, and verified deliverables once completed.",
-        tags: ["React.js", "Express.js", "REST APIs", "Git"],
-        isPlaceholder: true,
+          "Specializing in Artificial Intelligence & Machine Learning while building strong foundations in Python, Java, Web Development, and Data Structures.",
+        tags: ["AI & ML", "Python", "Java", "HTML", "CSS"],
+        isPlaceholder: false,
       },
       {
-        id: "oss-contributor",
-        category: "Open Source",
-        title: "Open Source Contributor & Maintainer",
-        organization: "GitHub Community Repositories",
-        period: "Ongoing",
-        location: "GitHub",
+        id: "proj-saathi-ai",
+        category: "Experience",
+        title: "SAATHI AI — AI-Powered Scholarship Assistant",
+        organization: "Featured Project",
+        period: "Project",
+        location: "AI / Web",
         description:
-          "Contributing documentation improvements, UI refinements, bug fixes, and starter utilities while practicing collaborative Git workflows and code reviews.",
-        tags: ["Git", "GitHub", "TypeScript", "Linux"],
-        isPlaceholder: true,
+          "AI-focused project intended to help students explore scholarship information and application guidance.",
+        tags: ["AI", "Student Guidance", "Web App"],
+        isPlaceholder: false,
       },
       {
-        id: "cert-placeholder",
-        category: "Certification",
-        title: "Web Development & CS Foundations Certifications (Placeholder)",
-        organization: "Verified Issuing Platform",
-        period: "Add Completion Year",
-        location: "Online",
+        id: "proj-submitsafe",
+        category: "Experience",
+        title: "SubmitSafe",
+        organization: "Portfolio Project",
+        period: "Project",
+        location: "Software Development",
         description:
-          "Reserve this slot for verified certificates (e.g., Full-Stack Web Engineering, Algorithms, or Cloud Fundamentals) with credential links.",
-        tags: ["HTML", "CSS", "JavaScript", "Python"],
-        isPlaceholder: true,
+          "Software development project included in portfolio — ready for expanded architecture notes and live links.",
+        tags: ["Software Development", "Web"],
+        isPlaceholder: false,
+      },
+      {
+        id: "hackathons-events",
+        category: "Achievement",
+        title: "Hackathons & Developer Events",
+        organization: "Google I/O Extended • TechSprint • ByteBuilt 1.0",
+        period: "Events",
+        location: "Delhi NCR / India",
+        description:
+          "Participated in Google I/O Extended hackathon, TechSprint, and ByteBuilt 1.0 to collaborate and build under rapid hackathon timelines.",
+        tags: ["Google I/O Extended", "TechSprint", "ByteBuilt 1.0"],
+        isPlaceholder: false,
       },
     ],
   },
   achievements: {
-    eyebrow: "06 / ACHIEVEMENTS & PROFILES",
-    heading: "Coding profiles, contests, hackathons & credentials.",
+    eyebrow: "05 / CODING PROFILES & HACKATHONS",
+    heading: "Competitive programming profiles, hackathons & GitHub.",
     subtitle:
-      "Honest placeholders are shown where personal ranks or certificates have not yet been supplied — customize every card in src/data/portfolio.ts.",
+      "Direct links to your verified CodeChef, Codeforces, LeetCode, and GitHub accounts — without fabricated ratings or unverified stats.",
     items: [
       {
-        id: "ach-coding-profiles",
+        id: "profile-codechef",
         category: "Coding Profile",
-        title: "Competitive Programming & DSA Profiles",
-        subtitle: "LeetCode • Codeforces • CodeChef (Placeholder)",
+        title: "CodeChef",
+        subtitle: "@sagar_gupta454",
         description:
-          "Connect your active problem-solving handles and verified solved counts or contest ratings without guesswork.",
-        statusLabel: "Add Your Handles",
-        linkLabel: "Configure Profile",
-        href: "#contact",
-        isPlaceholder: true,
+          "Competitive programming practice, algorithmic problem solving, and contest participation on CodeChef.",
+        statusLabel: "Active Profile",
+        linkLabel: "Open CodeChef Profile",
+        href: "https://www.codechef.com/users/sagar_gupta454",
+        external: true,
+        isPlaceholder: false,
       },
       {
-        id: "ach-contests",
+        id: "profile-codeforces",
         category: "Programming Contest",
-        title: "Algorithmic Contests & Weekly Rounds",
-        subtitle: "ICPC / College Coding Contests (Placeholder)",
+        title: "Codeforces",
+        subtitle: "@sg6259151",
         description:
-          "Showcase your verified contest rankings, top percentile finishes, or university programming league placements.",
-        statusLabel: "Placeholder Entry",
-        linkLabel: "Update Details",
-        href: "#experience",
-        isPlaceholder: true,
+          "Algorithmic rounds, math, and data structures practice on Codeforces.",
+        statusLabel: "Active Profile",
+        linkLabel: "Open Codeforces Profile",
+        href: "https://codeforces.com/profile/sg6259151",
+        external: true,
+        isPlaceholder: false,
+      },
+      {
+        id: "profile-leetcode",
+        category: "Coding Profile",
+        title: "LeetCode",
+        subtitle: "@sagargupta545",
+        description:
+          "Data Structures & Algorithms interview preparation and daily coding problems on LeetCode.",
+        statusLabel: "Active Profile",
+        linkLabel: "Open LeetCode Profile",
+        href: "https://leetcode.com/u/sagargupta545/",
+        external: true,
+        isPlaceholder: false,
       },
       {
         id: "ach-hackathons",
         category: "Hackathon",
-        title: "Hackathons & Rapid Product Sprints",
-        subtitle: "24–48 Hour Team Builds (Placeholder)",
+        title: "Hackathons & Developer Events",
+        subtitle: "Google I/O Extended • TechSprint • ByteBuilt 1.0",
         description:
-          "Highlight hackathon prototypes, finalist awards, and demo repositories built under tight deadlines.",
-        statusLabel: "Add Hackathon Project",
-        linkLabel: "View Sample Builds",
-        href: "#projects",
-        isPlaceholder: true,
-      },
-      {
-        id: "ach-certifications",
-        category: "Certification",
-        title: "Technical Certifications & Coursework",
-        subtitle: "CS & Full-Stack Credentials (Placeholder)",
-        description:
-          "List verified certificates with credential IDs and issuer URLs across web development, databases, or Linux.",
-        statusLabel: "Ready for Credentials",
-        linkLabel: "See Timeline",
+          "Hands-on collaborative building at Google I/O Extended hackathon, TechSprint, and ByteBuilt 1.0.",
+        statusLabel: "Participated",
+        linkLabel: "View Timeline",
         href: "#experience",
-        isPlaceholder: true,
+        external: false,
+        isPlaceholder: false,
       },
       {
-        id: "ach-opensource",
+        id: "ach-github",
         category: "Open Source",
-        title: "Open Source Pull Requests & Community",
-        subtitle: "GitHub Public Contributions",
+        title: "GitHub Public Repositories",
+        subtitle: "@sagargupta6259",
         description:
-          "Merged PRs, issue triage, documentation fixes, and public repositories tracked directly via GitHub.",
+          "Public projects, AI/ML coursework, and web engineering repositories synced live from GitHub.",
         statusLabel: "Live via GitHub",
         linkLabel: "Explore GitHub Section",
         href: "#github",
+        external: false,
         isPlaceholder: false,
       },
     ],
   },
   contact: {
-    eyebrow: "07 / CONTACT",
+    eyebrow: "06 / CONTACT",
     heading: "Let's Work Together",
     subtitle:
-      "Whether you're hiring for a software engineering role, building an ambitious startup product, or collaborating on open source — I'd love to hear from you.",
-    responseExpectation: "Typically responds within 24–48 hours.",
+      "Open to Software Developer / SDE internships, AI & full-stack collaborations, and technical conversations.",
+    responseExpectation: "Delhi NCR, India • Typically responds within 24–48 hours.",
     instagramOptionalEnabled: true,
   },
 };

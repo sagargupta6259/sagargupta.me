@@ -63,10 +63,10 @@ interface GitHubFallbackPayload {
 type GitHubPayload = GitHubSuccessPayload | GitHubFallbackPayload;
 
 function activityCellColor(count: number) {
-  if (count === 0) return "bg-white/[0.05] border-white/[0.04]";
-  if (count === 1) return "bg-cyan-500/25 border-cyan-400/30";
-  if (count <= 3) return "bg-cyan-400/50 border-cyan-300/40";
-  return "bg-cyan-300/85 border-cyan-200/60";
+  if (count === 0) return "bg-pink-200/[0.06] border-pink-200/[0.06]";
+  if (count === 1) return "bg-pink-400/30 border-pink-300/35";
+  if (count <= 3) return "bg-pink-300/55 border-pink-200/45";
+  return "bg-pink-200/90 border-pink-100/70";
 }
 
 export function GitHubSection() {
@@ -131,7 +131,7 @@ export function GitHubSection() {
   };
 
   return (
-    <section id="github" className="relative py-20 sm:py-28">
+    <section id="github" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={github.eyebrow}
@@ -140,22 +140,22 @@ export function GitHubSection() {
         />
 
         {/* Configurable username preview toolbar */}
-        <ScrollReveal className="mb-8">
+        <ScrollReveal className="mb-10">
           <form
             onSubmit={handleLookup}
-            className="glass-panel flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between"
+            className="glass-panel flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="flex items-center gap-2.5 text-sm text-slate-300">
-              <GithubIcon className="h-4 w-4 text-cyan-400" />
+            <div className="flex items-center gap-2.5 text-sm text-pink-100/85">
+              <GithubIcon className="h-4 w-4 text-pink-300" />
               <span>
                 Inspecting GitHub handle:{" "}
-                <code className="rounded bg-white/[0.06] px-2 py-0.5 font-mono text-xs text-cyan-300">
+                <code className="rounded bg-pink-200/10 px-2.5 py-0.5 font-mono text-xs text-pink-200">
                   @{activeUsername}
                 </code>
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <label htmlFor="github-username-input" className="sr-only">
                 Preview GitHub username
               </label>
@@ -165,12 +165,12 @@ export function GitHubSection() {
                 value={inputUsername}
                 onChange={(e) => setInputUsername(e.target.value)}
                 placeholder="GitHub username"
-                className="h-9 w-44 rounded-xl border border-white/12 bg-[#070a10] px-3 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+                className="h-9 w-44 rounded-xl border border-pink-200/20 bg-[#120a17] px-3 font-mono text-xs text-pink-50 placeholder:text-pink-200/40 focus:border-pink-300/60 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-cyan-400/15 px-3.5 text-xs font-semibold text-cyan-200 ring-1 ring-inset ring-cyan-400/30 transition-colors hover:bg-cyan-400/25 disabled:opacity-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-pink-300/20 px-3.5 text-xs font-semibold text-pink-100 ring-1 ring-inset ring-pink-300/35 transition-colors hover:bg-pink-300/30 disabled:opacity-50"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
@@ -182,7 +182,7 @@ export function GitHubSection() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-xs text-slate-300 hover:text-white"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-pink-200/15 bg-pink-200/[0.05] px-3 text-xs text-pink-100 hover:text-white"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   Reset
@@ -194,7 +194,7 @@ export function GitHubSection() {
 
         {/* Loading State */}
         {loading && (
-          <div className="grid gap-6 lg:grid-cols-12" aria-busy="true">
+          <div className="grid gap-7 lg:grid-cols-12" aria-busy="true">
             <div className="glass-panel h-72 animate-pulse rounded-3xl p-6 lg:col-span-4" />
             <div className="glass-panel h-72 animate-pulse rounded-3xl p-6 lg:col-span-8" />
           </div>
@@ -202,11 +202,11 @@ export function GitHubSection() {
 
         {/* Live Data State */}
         {!loading && data?.available && (
-          <div className="space-y-6">
-            <div className="grid gap-6 lg:grid-cols-12">
+          <div className="space-y-7">
+            <div className="grid gap-7 lg:grid-cols-12">
               {/* Profile Card */}
               <ScrollReveal className="lg:col-span-4">
-                <div className="glass-panel flex h-full flex-col justify-between rounded-3xl p-6">
+                <div className="glass-panel flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7">
                   <div>
                     <div className="flex items-center gap-4">
                       <Image
@@ -214,30 +214,30 @@ export function GitHubSection() {
                         alt={`${data.user.name} GitHub avatar`}
                         width={64}
                         height={64}
-                        className="h-16 w-16 rounded-2xl border border-cyan-400/30 object-cover"
+                        className="h-16 w-16 rounded-2xl border border-pink-300/35 object-cover"
                       />
                       <div className="min-w-0">
                         <h3 className="truncate font-[family-name:var(--font-display)] text-lg font-bold text-white">
                           {data.user.name}
                         </h3>
-                        <p className="truncate font-mono text-xs text-cyan-300">
+                        <p className="truncate font-mono text-xs text-pink-300">
                           @{data.user.login}
                         </p>
                       </div>
                     </div>
 
-                    <p className="mt-4 text-sm leading-relaxed text-slate-400">
+                    <p className="mt-5 text-sm leading-relaxed text-pink-100/75">
                       {data.user.bio ||
                         "Public GitHub profile synced directly from the official GitHub REST API."}
                     </p>
                   </div>
 
                   <div className="mt-6 space-y-4">
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
-                        <p className="flex items-center gap-1.5 text-xs text-slate-400">
+                    <div className="grid grid-cols-2 gap-3.5">
+                      <div className="rounded-xl border border-pink-200/12 bg-pink-200/[0.04] p-3.5">
+                        <p className="flex items-center gap-1.5 text-xs text-pink-200/70">
                           <BookMarked
-                            className="h-3.5 w-3.5 text-cyan-400"
+                            className="h-3.5 w-3.5 text-pink-300"
                             aria-hidden="true"
                           />
                           Repositories
@@ -246,10 +246,10 @@ export function GitHubSection() {
                           {data.stats.publicRepos}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
-                        <p className="flex items-center gap-1.5 text-xs text-slate-400">
+                      <div className="rounded-xl border border-pink-200/12 bg-pink-200/[0.04] p-3.5">
+                        <p className="flex items-center gap-1.5 text-xs text-pink-200/70">
                           <Star
-                            className="h-3.5 w-3.5 text-amber-400"
+                            className="h-3.5 w-3.5 text-amber-300"
                             aria-hidden="true"
                           />
                           Total Stars
@@ -258,10 +258,10 @@ export function GitHubSection() {
                           {data.stats.totalStars}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
-                        <p className="flex items-center gap-1.5 text-xs text-slate-400">
+                      <div className="rounded-xl border border-pink-200/12 bg-pink-200/[0.04] p-3.5">
+                        <p className="flex items-center gap-1.5 text-xs text-pink-200/70">
                           <Users
-                            className="h-3.5 w-3.5 text-indigo-400"
+                            className="h-3.5 w-3.5 text-rose-300"
                             aria-hidden="true"
                           />
                           Followers
@@ -270,10 +270,10 @@ export function GitHubSection() {
                           {data.stats.followers}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
-                        <p className="flex items-center gap-1.5 text-xs text-slate-400">
+                      <div className="rounded-xl border border-pink-200/12 bg-pink-200/[0.04] p-3.5">
+                        <p className="flex items-center gap-1.5 text-xs text-pink-200/70">
                           <GitFork
-                            className="h-3.5 w-3.5 text-emerald-400"
+                            className="h-3.5 w-3.5 text-fuchsia-300"
                             aria-hidden="true"
                           />
                           Following
@@ -288,7 +288,7 @@ export function GitHubSection() {
                       href={data.user.htmlUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-cyan-400/40 hover:bg-white/[0.08]"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-pink-200/20 bg-pink-200/[0.06] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-pink-300/50 hover:bg-pink-300/15"
                     >
                       View GitHub Profile
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -298,26 +298,26 @@ export function GitHubSection() {
               </ScrollReveal>
 
               {/* Public Activity Graph & Top Repos */}
-              <div className="space-y-6 lg:col-span-8">
+              <div className="space-y-7 lg:col-span-8">
                 {/* 12-week Public Event Graph */}
                 <ScrollReveal delay={0.05}>
-                  <div className="glass-panel rounded-3xl p-6">
+                  <div className="glass-panel rounded-3xl p-6 sm:p-7">
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-white">
                           Recent Public Event Graph (Last 12 Weeks)
                         </h3>
-                        <p className="text-xs text-slate-400">
+                        <p className="mt-0.5 text-xs text-pink-100/70">
                           Derived from live GitHub public events API (
                           {data.stats.recentPublicEvents} recent public events)
                         </p>
                       </div>
-                      <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                      <div className="flex items-center gap-1.5 text-[11px] text-pink-200/70">
                         <span>Less</span>
-                        <span className="h-3 w-3 rounded-sm border border-white/10 bg-white/[0.05]" />
-                        <span className="h-3 w-3 rounded-sm border border-cyan-400/30 bg-cyan-500/25" />
-                        <span className="h-3 w-3 rounded-sm border border-cyan-300/40 bg-cyan-400/50" />
-                        <span className="h-3 w-3 rounded-sm border border-cyan-200/60 bg-cyan-300/85" />
+                        <span className="h-3 w-3 rounded-sm border border-pink-200/15 bg-pink-200/[0.06]" />
+                        <span className="h-3 w-3 rounded-sm border border-pink-300/35 bg-pink-400/30" />
+                        <span className="h-3 w-3 rounded-sm border border-pink-200/45 bg-pink-300/55" />
+                        <span className="h-3 w-3 rounded-sm border border-pink-100/70 bg-pink-200/90" />
                         <span>More</span>
                       </div>
                     </div>
@@ -344,57 +344,57 @@ export function GitHubSection() {
 
                 {/* Public Repositories */}
                 <ScrollReveal delay={0.1}>
-                  <div className="glass-panel rounded-3xl p-6">
-                    <h3 className="mb-4 font-[family-name:var(--font-display)] text-base font-bold text-white">
+                  <div className="glass-panel rounded-3xl p-6 sm:p-7">
+                    <h3 className="mb-5 font-[family-name:var(--font-display)] text-base font-bold text-white">
                       Public Repositories
                     </h3>
 
                     {data.repos.length === 0 ? (
-                      <p className="text-sm text-slate-400">
+                      <p className="text-sm text-pink-100/70">
                         No public repositories found for this GitHub account yet.
                       </p>
                     ) : (
-                      <div className="grid gap-3 sm:grid-cols-2">
+                      <div className="grid gap-4 sm:grid-cols-2">
                         {data.repos.map((repo) => (
                           <a
                             key={repo.id}
                             href={repo.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group flex flex-col justify-between rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 transition-all hover:border-cyan-400/35 hover:bg-white/[0.05]"
+                            className="group flex flex-col justify-between rounded-2xl border border-pink-200/12 bg-pink-200/[0.03] p-4 transition-all hover:border-pink-300/45 hover:bg-pink-200/[0.07]"
                           >
                             <div>
                               <div className="flex items-center justify-between gap-2">
-                                <span className="truncate font-mono text-sm font-semibold text-slate-100 group-hover:text-cyan-300">
+                                <span className="truncate font-mono text-sm font-semibold text-pink-50 group-hover:text-pink-200">
                                   {repo.name}
                                 </span>
                                 <ExternalLink
-                                  className="h-3.5 w-3.5 shrink-0 text-slate-500 group-hover:text-cyan-300"
+                                  className="h-3.5 w-3.5 shrink-0 text-pink-200/50 group-hover:text-pink-200"
                                   aria-hidden="true"
                                 />
                               </div>
-                              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-400">
+                              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-pink-100/70">
                                 {repo.description ||
                                   "Public repository on GitHub."}
                               </p>
                             </div>
 
-                            <div className="mt-3 flex items-center gap-4 font-mono text-[11px] text-slate-400">
+                            <div className="mt-3.5 flex items-center gap-4 font-mono text-[11px] text-pink-200/70">
                               {repo.language && (
-                                <span className="text-cyan-300">
+                                <span className="text-pink-300">
                                   {repo.language}
                                 </span>
                               )}
                               <span className="inline-flex items-center gap-1">
                                 <Star
-                                  className="h-3 w-3 text-amber-400"
+                                  className="h-3 w-3 text-amber-300"
                                   aria-hidden="true"
                                 />
                                 {repo.stars}
                               </span>
                               <span className="inline-flex items-center gap-1">
                                 <GitFork
-                                  className="h-3 w-3 text-emerald-400"
+                                  className="h-3 w-3 text-rose-300"
                                   aria-hidden="true"
                                 />
                                 {repo.forks}
@@ -411,30 +411,30 @@ export function GitHubSection() {
           </div>
         )}
 
-        {/* Graceful Fallback State when API unavailable / rate-limited / 404 */}
+        {/* Graceful Fallback State */}
         {!loading && data && !data.available && (
           <ScrollReveal>
-            <div className="glass-panel rounded-3xl p-6 sm:p-8">
+            <div className="glass-panel rounded-3xl p-7 sm:p-8">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex items-start gap-4">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/10 text-amber-300">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-pink-300/35 bg-pink-300/15 text-pink-200">
                     <AlertCircle className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
                     <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-white">
                       Live GitHub Telemetry Unavailable
                     </h3>
-                    <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-400">
+                    <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-pink-100/75">
                       {data.message} No fabricated statistics are displayed.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex shrink-0 items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => triggerFetch(activeUsername)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-white hover:border-cyan-400/40"
+                    className="inline-flex items-center gap-2 rounded-xl border border-pink-200/20 bg-pink-200/[0.06] px-4 py-2 text-xs font-semibold text-white hover:border-pink-300/50"
                   >
                     <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                     Retry
@@ -443,7 +443,7 @@ export function GitHubSection() {
                     href={`https://github.com/${encodeURIComponent(activeUsername)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-cyan-400/15 px-4 py-2 text-xs font-semibold text-cyan-200 ring-1 ring-inset ring-cyan-400/30"
+                    className="inline-flex items-center gap-2 rounded-xl bg-pink-300/20 px-4 py-2 text-xs font-semibold text-pink-100 ring-1 ring-inset ring-pink-300/35"
                   >
                     Open GitHub
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -454,18 +454,18 @@ export function GitHubSection() {
           </ScrollReveal>
         )}
 
-        {/* Open Source Highlights */}
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        {/* Project & Open Source Highlights */}
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
           {github.openSourceHighlights.map((item, idx) => (
             <ScrollReveal key={item.title} delay={idx * 0.05}>
-              <div className="glass-panel glass-panel-hover h-full rounded-2xl p-5">
-                <p className="font-mono text-xs text-cyan-300">
-                  0{idx + 1} / OPEN SOURCE FOCUS
+              <div className="glass-panel glass-panel-hover h-full rounded-2xl p-6">
+                <p className="font-mono text-xs text-pink-300">
+                  0{idx + 1} / FEATURED WORK
                 </p>
-                <h4 className="mt-2 font-[family-name:var(--font-display)] text-base font-semibold text-white">
+                <h4 className="mt-2.5 font-[family-name:var(--font-display)] text-base font-semibold text-white">
                   {item.title}
                 </h4>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                <p className="mt-2.5 text-sm leading-relaxed text-pink-100/75">
                   {item.description}
                 </p>
               </div>

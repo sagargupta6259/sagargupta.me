@@ -1,56 +1,130 @@
 %PDF-1.4
-1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
-3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
-4 0 obj << /Length 1032 >> stream
-BT
-/F1 13 Tf
-54 745 Td
-(Sagar Gupta - Software Engineer & Full Stack Developer \(Resume Placeholder\)) Tj
-0 -20 Td
-(Email: hello@sagargupta.me | GitHub: github.com/sagargupta6259 | Web: sagargupta.me) Tj
-0 -20 Td
-(Replace public/resume.pdf with your final PDF resume anytime.) Tj
-0 -20 Td
-() Tj
-0 -20 Td
-(EDUCATION) Tj
-0 -20 Td
-(B.Tech in Computer Science & Engineering \(Placeholder\) | 2024 - 2028) Tj
-0 -20 Td
-() Tj
-0 -20 Td
-(TECHNICAL SKILLS) Tj
-0 -20 Td
-(Languages: C, C++, Java, Python, JavaScript, TypeScript) Tj
-0 -20 Td
-(Frontend: HTML, CSS, React.js, Next.js, Tailwind CSS) Tj
-0 -20 Td
-(Backend: Node.js, Express.js, REST APIs) Tj
-0 -20 Td
-(Tools: Git, GitHub, VS Code, Linux) Tj
-0 -20 Td
-() Tj
-0 -20 Td
-(PROJECTS \(Sample Placeholders\)) Tj
-0 -20 Td
-(- TaskFlow: Full-stack sprint & issue board \(Next.js, TypeScript, Express.js\)) Tj
-0 -20 Td
-(- GraphLab: Interactive DSA & shortest-path visualizer \(C++, React, TypeScript\)) Tj
-0 -20 Td
-(- AlgoVault: Modular C++20 data structures library with Linux test runner) Tj
-ET
-endstream endobj
-5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.linkedin.com/in/sagar-kr-gupta-075149415/)
+>> /Border [ 0 0 0 ] /Rect [ 210.2498 747.9433 240.4898 757.5433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.codechef.com/users/sagar_gupta454)
+>> /Border [ 0 0 0 ] /Rect [ 251.4658 747.9433 287.4818 757.5433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://codeforces.com/profile/sg6259151)
+>> /Border [ 0 0 0 ] /Rect [ 298.4578 747.9433 339.3618 757.5433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://leetcode.com/u/sagargupta545)
+>> /Border [ 0 0 0 ] /Rect [ 350.3378 747.9433 385.0258 757.5433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.codechef.com/users/sagar_gupta454)
+>> /Border [ 0 0 0 ] /Rect [ 91.71699 361.1233 269.0989 370.8433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://codeforces.com/profile/sg6259151)
+>> /Border [ 0 0 0 ] /Rect [ 98.02689 349.6233 246.1516 359.3433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://leetcode.com/u/sagargupta545)
+>> /Border [ 0 0 0 ] /Rect [ 90.37239 338.1233 225.9016 347.8433 ] /Subtype /Link /Type /Annot
+>>
+endobj
+11 0 obj
+<<
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R ] /Contents 15 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 14 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+12 0 obj
+<<
+/PageMode /UseNone /Pages 14 0 R /Type /Catalog
+>>
+endobj
+13 0 obj
+<<
+/Author (\(anonymous\)) /CreationDate (D:20261127124107+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261127124107+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
+>>
+endobj
+14 0 obj
+<<
+/Count 1 /Kids [ 11 0 R ] /Type /Pages
+>>
+endobj
+15 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2346
+>>
+stream
+Gau0DD0+E#&H;*)Z(F(Q"eg.6oLfKk*)[1Z8DD@5VK5:`\GFROH@`TT+5]4)5fB&2Fr5Q7f$!KfHb7TfG8dFTUD8:W'u7F![,5YlkqH=lAh#.O#2mb/rjgJ"-d@Z\Bs-iTe$0V11^naBD_%igiakr.9lk+Y'Z2gLeV5?^6CZ]c%2rQH$QX=h]$PTa5]\JFf/rR&/:baIHdeP$c):*5qZ^Y^_sBm,*C#.3I`%dVW#WL&lEP-Le.omL8iug)mNiiSU/=32%9M.8%'.k)%1D,>SC.5e+5MbYfA>uQ?o7R(cl^QGaUnH(hUI1i7^imm_!U(JblR6pRko"8pH2\J;f$Xo[\ds$C=&)^'tsO1.'G(,1)T^3:$>(J,6.u[i$VS.a&NRS1N5M"MeQkjQE+0B0B%dBY4uIK5^qea%!'fWO5/;#a&#PV5Fq!=Msb<+Ns[F._#Y8%)ZOY=b(!2kl%sraQ?;YC.gqL71jtpc!Mu3kFia#K?I%[,:roOVd-VYAT;G`&%Wpga7G.d&nRV:KRnijU@<V_#:Udghala].1FRB5E=X1.f\eP-Y:pd$m[0:EMPIa'eV)&h<E-WD!n6Nb\maq"%u9CJQ>K^*=?`l@9lZ((3u!sS'b,_fRgqL0<Eoj@?A>;gB"=S836u7>;kMIYVa)G"Ih]2EdY(%4Ufebc."a@R4sQTr.ke16[`qPE,sDV;8s2a%+;rt?KJ56l'S:s>^l8-588o/)2"<_N7FR2"dR5Q#fnLdL,%q+$9t?']kc]gQ>-Z`<irP6$k0,1j'2dI7&B9QoF1Q+_K!3S*!n5TK*]pelqMHPmcZr(>1W^72':N?B,<(V%]t63W?=sTRZ9WsMbEcgeO)U-dER&XF!uYC7&3iN)*22u:J-1).]d(CIXB%b"&Dr5f+km1GBSld=]pEs;5d.Z5,18ACYJ%($-sa+q6l_+1b9N=p=2/$Y[UW@]mBnh??%;-^B3=_I4<pP,VU/&H@egl9=,!g/.J0O]ZA>g7/ralk]MmlI9mG/359)Q%f5n*n)Xe'BM_+IhKEQQt\SlJrlY_]H)FcT\Y?oF;EAI:%@F)"7>#h*9XJY,Z/:WBOq2>&J[m.9b2&MuUG#V\n&(u4@?8Xi^+(#3%2Un$ulFK(%EF?.lq$4tDKEQR5M+j)@6j3-T/CGNU`B.1<<FT[Z,3QV(B#MH>,Q<oa`7^T2c`q;mesrOC;<^8Vqcd"NEimN=h@5)(FBL:>OF(Jj`o`3rm+91C"YX"cj;D\fR_grubY5I@YS"u?i:WI9fl9;a[&(EVT[[V-lF>A@?e^$.DrC;#hDLsfpk[h)hl\cYYnd-[?"hn\eT.d'XK8.F]Sa3Bl-;KbAOYJ?\g%IR\/a.aAiWG?@Fe.OL?0:a2'TMO7CuZioihg_kH]&G>5sTS>gu7Xi!&JJ-0=Ylm%grI\A3hl.tOo1Q1(_dSY@#QXTW(X!eRc;)0KP+(Q9)5C5q7f_5,MBSKU"%$T0=<0SM@X;=UHd(<eF97B.:=2.;3]S@?,jIW66Z9gs=2'Jo?b.O60@bZ!.FEQr^\5ZRN:*8nJTD@XtB@m48)Ce>JM7]C*mB=C4poT.2libTub,o]F-?O4rqcTlGt#]`u,Z]smrClqN)-1?3W!"4\K9aV6_CDA7RI_-4!`MpX.OZ]uQ\e=3Y\pm3;<P=iOfCI_@l[9WDHZG>BCO\%:6Z]9-W#)-fdrHq(O74)A;&ePJ\:=BX@>l;6V/2T]A52b!Y[Y05#G%K3mDJ:6JD,$)4o%i3U"Ge^;u>[*jFi5)P0&iCS$M$&c<2RWC%K`TXSHPY+cG]oh]Q=4g!OCdGM<K6SB;/-SjF"0+j<fg/-XUE_6#fH;F=9K8:aR<;d!auK;`Xp4^Fu4psAF,M?@QLS>$uf*(o1V@@aZ=)BHf09KhZAeaiIrRN!D::8-PdJbPu\B1q:k,-/"-)jp1mo26.]2JO/*.a.,;;2rcXH2!EJGIXQsn9ME",kV"N85CIFN!Zqrcf1^n/?,5B+;#UJ=<o&HfY97W_?4uPNqCejUHn?@"EQ$t8Kib,K&\[jY[g2gCh4$>R-+,fs5)tN5J3*kpO.PLe`\m.0pKsPHHi\EMWIoX1j>jp-ckc#l/jbEiq.*"^"I39+"d8$6(TF4OWfpqSW]'[It`0<&^rLNAF%H:a9uM3T&IC7.Y%JI&JM12"llu'5<Z1^OPtT57G8b/^FU@bDp+6N$aa30@Vm[FWY(,#J(J21Tu^!JJ`4^FX]4:WLbp:$4_`9s.7[b+\8+Ch:6SNBDfX-c.K7Fd38df/DO!Og`Y4R=6&Lk89d(,eEX@^t2ORL9@%m!I&Gr6L"Uh.J"hDZ(?:+C%(-H1K\G@<HD8H)~>endstream
+endobj
 xref
-0 6
+0 16
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000241 00000 n 
-0000001325 00000 n 
-trailer << /Size 6 /Root 1 0 R >>
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000526 00000 n 
+0000000723 00000 n 
+0000000915 00000 n 
+0000001103 00000 n 
+0000001300 00000 n 
+0000001492 00000 n 
+0000001681 00000 n 
+0000001942 00000 n 
+0000002012 00000 n 
+0000002293 00000 n 
+0000002354 00000 n 
+trailer
+<<
+/ID 
+[<e9a054ef049713a343f5982fea2d0ec0><e9a054ef049713a343f5982fea2d0ec0>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 13 0 R
+/Root 12 0 R
+/Size 16
+>>
 startxref
-1395
+4792
 %%EOF

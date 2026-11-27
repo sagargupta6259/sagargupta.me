@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050507;
-  --surface: #0b0e14;
-  --surface-elevated: #111622;
-  --foreground: #f1f5f9;
-  --muted: #94a3b8;
-  --accent-cyan: #22d3ee;
-  --accent-indigo: #818cf8;
-  --accent-emerald: #34d399;
+  --background: #0a060c;
+  --surface: #130b16;
+  --surface-elevated: #1c1020;
+  --foreground: #fdf2f8;
+  --muted: #d8b4cb;
+  --accent-pink: #f9a8d4;
+  --accent-blush: #fbcfe8;
+  --accent-rose: #fda4af;
 }
 
 @theme inline {
@@ -29,35 +29,34 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
-  selection-background-color: rgba(34, 211, 238, 0.25);
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.25);
-  color: #f8fafc;
+  background: rgba(249, 168, 212, 0.3);
+  color: #fff1f2;
 }
 
-/* Subtle engineering grid background */
+/* Subtle engineering grid background in light-pink tint */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(249, 168, 212, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(249, 168, 212, 0.06) 1px, transparent 1px);
+  background-size: 52px 52px;
 }
 
-/* Glassmorphism surface */
+/* Light-pink tinted glassmorphism surface */
 .glass-panel {
   background: linear-gradient(
     180deg,
-    rgba(17, 22, 34, 0.78) 0%,
-    rgba(11, 14, 20, 0.88) 100%
+    rgba(28, 16, 32, 0.78) 0%,
+    rgba(16, 9, 19, 0.88) 100%
   );
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(249, 168, 212, 0.14);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-    0 20px 50px -20px rgba(0, 0, 0, 0.75);
+    inset 0 1px 0 0 rgba(251, 207, 232, 0.1),
+    0 20px 50px -20px rgba(0, 0, 0, 0.78);
 }
 
 .glass-panel-hover {
@@ -68,36 +67,36 @@ body {
 }
 
 .glass-panel-hover:hover {
-  border-color: rgba(34, 211, 238, 0.32);
+  border-color: rgba(249, 168, 212, 0.42);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
-    0 24px 60px -24px rgba(34, 211, 238, 0.18);
+    inset 0 1px 0 0 rgba(251, 207, 232, 0.18),
+    0 24px 60px -24px rgba(244, 114, 182, 0.25);
 }
 
 .gradient-text {
-  background: linear-gradient(120deg, #f8fafc 10%, #22d3ee 55%, #818cf8 95%);
+  background: linear-gradient(120deg, #fff1f2 10%, #fbcfe8 48%, #f472b6 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Custom sleek scrollbar */
+/* Custom sleek light-pink scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050507;
+  background: #0a060c;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #4a2545;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #9d4edd;
 }
 
 @media (prefers-reduced-motion: reduce) {
