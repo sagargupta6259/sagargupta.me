@@ -13,7 +13,7 @@ import { SkillsSection } from "@/components/SkillsSection";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-[#0a060c] text-pink-50">
+    <div className="relative min-h-screen bg-[#071923] text-[#E6FAFF]">
       <AmbientCosmosBackground />
       <PageLoader />
       <CursorSpotlight />

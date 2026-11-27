@@ -34,7 +34,7 @@ export function CursorSpotlight() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
       style={{
-        background: `radial-gradient(520px circle at ${pos.x}px ${pos.y}px, rgba(249, 168, 212, 0.085), rgba(253, 164, 175, 0.03) 42%, transparent 72%)`,
+        background: `radial-gradient(520px circle at ${pos.x}px ${pos.y}px, rgba(34, 211, 238, 0.085), rgba(94, 234, 212, 0.03) 42%, transparent 72%)`,
       }}
     />
   );

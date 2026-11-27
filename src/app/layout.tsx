@@ -67,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${cinzel.variable} ${jetbrainsMono.variable} dark scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#0a060c] text-pink-50 selection:bg-pink-300/30 selection:text-white">
+      <body className="min-h-screen bg-[#071923] text-[#E6FAFF] selection:bg-[#22D3EE]/30 selection:text-[#E6FAFF]">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

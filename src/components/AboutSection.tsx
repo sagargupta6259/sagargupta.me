@@ -12,37 +12,37 @@ export function AboutSection() {
       icon: User,
       title: "Who I Am",
       body: about.personalIntro,
-      accent: "text-pink-200 border-pink-300/30 bg-pink-300/15",
+      accent: "text-[#22D3EE] border-[#22D3EE]/30 bg-[#22D3EE]/10",
     },
     {
       icon: GraduationCap,
       title: "Educational Background",
       body: about.education,
-      accent: "text-rose-200 border-rose-300/30 bg-rose-300/15",
+      accent: "text-[#5EEAD4] border-[#5EEAD4]/30 bg-[#5EEAD4]/10",
     },
     {
       icon: Compass,
       title: "Technical Interests",
       body: about.technicalInterests,
-      accent: "text-fuchsia-200 border-fuchsia-300/30 bg-fuchsia-300/15",
+      accent: "text-[#22D3EE] border-[#22D3EE]/30 bg-[#22D3EE]/10",
     },
     {
       icon: Sparkles,
       title: "Current Learning Journey",
       body: about.learningJourney,
-      accent: "text-pink-200 border-pink-300/30 bg-pink-300/15",
+      accent: "text-[#5EEAD4] border-[#5EEAD4]/30 bg-[#5EEAD4]/10",
     },
     {
       icon: Rocket,
       title: "Career Goals",
       body: about.careerGoals,
-      accent: "text-rose-200 border-rose-300/30 bg-rose-300/15",
+      accent: "text-[#22D3EE] border-[#22D3EE]/30 bg-[#22D3EE]/10",
     },
     {
       icon: Heart,
       title: "What Drives Me",
       body: about.passion,
-      accent: "text-pink-200 border-pink-300/30 bg-pink-300/15",
+      accent: "text-[#5EEAD4] border-[#5EEAD4]/30 bg-[#5EEAD4]/10",
     },
   ];
 
@@ -55,7 +55,7 @@ export function AboutSection() {
           {/* Left column: Real Profile Photo & Quick Facts */}
           <ScrollReveal className="lg:col-span-5">
             <div className="glass-panel rounded-3xl p-6 sm:p-7">
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-pink-200/20 bg-[#120916]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#22D3EE]/25 bg-[#071923]">
                 <Image
                   src={profile.aboutImage}
                   alt={profile.profileImageAlt}
@@ -65,7 +65,7 @@ export function AboutSection() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a060c]/65 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071923]/70 via-transparent to-transparent"
                 />
               </div>
 
@@ -73,12 +73,12 @@ export function AboutSection() {
                 {about.quickFacts.map((fact) => (
                   <div
                     key={fact.label}
-                    className="rounded-xl border border-pink-200/15 bg-pink-200/[0.04] px-4 py-3.5"
+                    className="rounded-xl border border-[#22D3EE]/15 bg-[#071923]/70 px-4 py-3.5"
                   >
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-pink-300/80">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#5EEAD4]">
                       {fact.label}
                     </p>
-                    <p className="mt-1.5 text-sm font-medium text-pink-50">
+                    <p className="mt-1.5 text-sm font-medium text-[#E6FAFF]">
                       {fact.value}
                     </p>
                   </div>
@@ -100,11 +100,11 @@ export function AboutSection() {
                       >
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
-                      <h3 className="font-[family-name:var(--font-display)] text-base font-semibold text-white">
+                      <h3 className="font-[family-name:var(--font-display)] text-base font-semibold text-[#E6FAFF]">
                         {block.title}
                       </h3>
                     </div>
-                    <p className="text-sm leading-relaxed text-pink-100/75">
+                    <p className="text-sm leading-relaxed text-[#E6FAFF]/75">
                       {block.body}
                     </p>
                   </article>

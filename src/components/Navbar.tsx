@@ -61,7 +61,7 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "border-b border-pink-200/15 bg-[#0a060c]/80 backdrop-blur-xl"
+          ? "border-b border-[#22D3EE]/15 bg-[#071923]/85 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -71,19 +71,19 @@ export function Navbar() {
       >
         <a
           href="#home"
-          className="group inline-flex items-center gap-2.5 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300"
+          className="group inline-flex items-center gap-2.5 rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-pink-300/35 bg-[#190e1f] text-pink-200 shadow-[0_0_20px_rgba(249,168,212,0.2)] transition-transform duration-200 group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#22D3EE]/35 bg-[#0D2935] text-[#22D3EE] shadow-[0_0_20px_rgba(34,211,238,0.2)] transition-transform duration-200 group-hover:scale-105">
             <Terminal className="h-4 w-4" aria-hidden="true" />
           </span>
-          <span className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-tight text-white sm:text-base">
+          <span className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-tight text-[#E6FAFF] sm:text-base">
             {portfolioConfig.profile.name.split(" ")[0]}
-            <span className="text-pink-300">.dev</span>
+            <span className="text-[#22D3EE]">.dev</span>
           </span>
         </a>
 
         {/* Desktop navigation */}
-        <div className="hidden items-center gap-1 rounded-full border border-pink-200/15 bg-pink-200/[0.04] p-1 md:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-[#22D3EE]/20 bg-[#0D2935]/70 p-1 md:flex">
           {navLinks.map((item) => {
             const id = item.href.replace("#", "");
             const isActive = activeSection === id;
@@ -91,17 +91,17 @@ export function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 ${
+                className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${
                   isActive
-                    ? "text-pink-100"
-                    : "text-pink-100/60 hover:text-pink-50"
+                    ? "text-[#E6FAFF]"
+                    : "text-[#E6FAFF]/65 hover:text-[#E6FAFF]"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="navActivePill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-full border border-pink-300/30 bg-pink-300/15"
+                    className="absolute inset-0 -z-10 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/15"
                   />
                 )}
                 {item.label}
@@ -114,7 +114,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-pink-200 via-pink-300 to-rose-300 px-4 py-2 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(249,168,212,0.3)] transition-all duration-200 hover:scale-[1.03] hover:shadow-[0_0_32px_rgba(249,168,212,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-200 md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-[#22D3EE] to-[#5EEAD4] px-4 py-2 text-sm font-semibold text-[#071923] shadow-[0_0_24px_rgba(34,211,238,0.28)] transition-all duration-200 hover:scale-[1.03] hover:shadow-[0_0_32px_rgba(94,234,212,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] md:inline-flex"
           >
             Contact
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -126,7 +126,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-pink-200/20 bg-pink-200/[0.06] text-pink-100 transition-colors hover:border-pink-300/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#22D3EE]/25 bg-[#0D2935] text-[#E6FAFF] transition-colors hover:border-[#22D3EE]/55 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] md:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -146,7 +146,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="overflow-hidden border-b border-pink-200/15 bg-[#0d0710]/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-b border-[#22D3EE]/20 bg-[#071923]/95 backdrop-blur-xl md:hidden"
           >
             <div className="mx-auto flex max-w-6xl flex-col gap-1.5 px-4 py-4">
               {portfolioConfig.navigation.map((item) => {
@@ -161,10 +161,10 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                       isContact
-                        ? "mt-2 bg-gradient-to-r from-pink-200 via-pink-300 to-rose-300 font-semibold text-slate-950"
+                        ? "mt-2 bg-gradient-to-r from-[#22D3EE] to-[#5EEAD4] font-semibold text-[#071923]"
                         : isActive
-                          ? "border border-pink-300/30 bg-pink-300/15 text-pink-100"
-                          : "text-pink-100/75 hover:bg-pink-200/[0.06] hover:text-white"
+                          ? "border border-[#22D3EE]/35 bg-[#0D2935] text-[#E6FAFF]"
+                          : "text-[#E6FAFF]/75 hover:bg-[#0D2935]/60 hover:text-[#E6FAFF]"
                     }`}
                   >
                     <span>{item.label}</span>

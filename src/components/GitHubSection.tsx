@@ -63,10 +63,10 @@ interface GitHubFallbackPayload {
 type GitHubPayload = GitHubSuccessPayload | GitHubFallbackPayload;
 
 function activityCellColor(count: number) {
-  if (count === 0) return "bg-pink-200/[0.06] border-pink-200/[0.06]";
-  if (count === 1) return "bg-pink-400/30 border-pink-300/35";
-  if (count <= 3) return "bg-pink-300/55 border-pink-200/45";
-  return "bg-pink-200/90 border-pink-100/70";
+  if (count === 0) return "bg-[#E6FAFF]/[0.06] border-[#22D3EE]/[0.1]";
+  if (count === 1) return "bg-[#22D3EE]/35 border-[#22D3EE]/45";
+  if (count <= 3) return "bg-[#5EEAD4]/60 border-[#5EEAD4]/60";
+  return "bg-[#22D3EE]/95 border-[#E6FAFF]/70";
 }
 
 export function GitHubSection() {
@@ -145,11 +145,11 @@ export function GitHubSection() {
             onSubmit={handleLookup}
             className="glass-panel flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="flex items-center gap-2.5 text-sm text-pink-100/85">
-              <GithubIcon className="h-4 w-4 text-pink-300" />
+            <div className="flex items-center gap-2.5 text-sm text-[#E6FAFF]/85">
+              <GithubIcon className="h-4 w-4 text-[#22D3EE]" />
               <span>
                 Inspecting GitHub handle:{" "}
-                <code className="rounded bg-pink-200/10 px-2.5 py-0.5 font-mono text-xs text-pink-200">
+                <code className="rounded bg-[#071923] px-2.5 py-0.5 font-mono text-xs text-[#5EEAD4]">
                   @{activeUsername}
                 </code>
               </span>
@@ -165,15 +165,15 @@ export function GitHubSection() {
                 value={inputUsername}
                 onChange={(e) => setInputUsername(e.target.value)}
                 placeholder="GitHub username"
-                className="h-9 w-44 rounded-xl border border-pink-200/20 bg-[#120a17] px-3 font-mono text-xs text-pink-50 placeholder:text-pink-200/40 focus:border-pink-300/60 focus:outline-none"
+                className="h-9 w-44 rounded-xl border border-[#22D3EE]/25 bg-[#071923] px-3 font-mono text-xs text-[#E6FAFF] placeholder:text-[#E6FAFF]/40 focus:border-[#22D3EE] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-pink-300/20 px-3.5 text-xs font-semibold text-pink-100 ring-1 ring-inset ring-pink-300/35 transition-colors hover:bg-pink-300/30 disabled:opacity-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#22D3EE]/15 px-3.5 text-xs font-semibold text-[#E6FAFF] ring-1 ring-inset ring-[#22D3EE]/40 transition-colors hover:bg-[#22D3EE]/25 disabled:opacity-50"
               >
                 <RefreshCw
-                  className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+                  className={`h-3.5 w-3.5 text-[#22D3EE] ${loading ? "animate-spin" : ""}`}
                   aria-hidden="true"
                 />
                 Load Profile
@@ -182,7 +182,7 @@ export function GitHubSection() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-pink-200/15 bg-pink-200/[0.05] px-3 text-xs text-pink-100 hover:text-white"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-[#071923] px-3 text-xs text-[#E6FAFF]/80 hover:text-[#E6FAFF]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   Reset
@@ -214,19 +214,19 @@ export function GitHubSection() {
                         alt={`${data.user.name} GitHub avatar`}
                         width={64}
                         height={64}
-                        className="h-16 w-16 rounded-2xl border border-pink-300/35 object-cover"
+                        className="h-16 w-16 rounded-2xl border border-[#22D3EE]/40 object-cover"
                       />
                       <div className="min-w-0">
-                        <h3 className="truncate font-[family-name:var(--font-display)] text-lg font-bold text-white">
+                        <h3 className="truncate font-[family-name:var(--font-display)] text-lg font-bold text-[#E6FAFF]">
                           {data.user.name}
                         </h3>
-                        <p className="truncate font-mono text-xs text-pink-300">
+                        <p className="truncate font-mono text-xs text-[#22D3EE]">
                           @{data.user.login}
                         </p>
                       </div>
                     </div>
 
-                    <p className="mt-5 text-sm leading-relaxed text-pink-100/75">
+                    <p className="mt-5 text-sm leading-relaxed text-[#E6FAFF]/75">
                       {data.user.bio ||
                         "Public GitHub profile synced directly from the official GitHub REST API."}
                     </p>
@@ -234,51 +234,51 @@ export function GitHubSection() {
 
                   <div className="mt-6 space-y-4">
                     <div className="grid grid-cols-2 gap-3.5">
-                      <div className="rounded-xl border border-pink-200/12 bg-pink-200/[0.04] p-3.5">
-                        <p className="flex items-center gap-1.5 text-xs text-pink-200/70">
+                      <div className="rounded-xl border border-[#22D3EE]/15 bg-[#071923]/70 p-3.5">
+                        <p className="flex items-center gap-1.5 text-xs text-[#E6FAFF]/70">
                           <BookMarked
-                            className="h-3.5 w-3.5 text-pink-300"
+                            className="h-3.5 w-3.5 text-[#22D3EE]"
                             aria-hidden="true"
                           />
                           Repositories
                         </p>
-                        <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-white">
+                        <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-[#E6FAFF]">
                           {data.stats.publicRepos}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-pink-200/12 bg-pink-200/[0.04] p-3.5">
-                        <p className="flex items-center gap-1.5 text-xs text-pink-200/70">
+                      <div className="rounded-xl border border-[#22D3EE]/15 bg-[#071923]/70 p-3.5">
+                        <p className="flex items-center gap-1.5 text-xs text-[#E6FAFF]/70">
                           <Star
-                            className="h-3.5 w-3.5 text-amber-300"
+                            className="h-3.5 w-3.5 text-[#5EEAD4]"
                             aria-hidden="true"
                           />
                           Total Stars
                         </p>
-                        <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-white">
+                        <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-[#E6FAFF]">
                           {data.stats.totalStars}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-pink-200/12 bg-pink-200/[0.04] p-3.5">
-                        <p className="flex items-center gap-1.5 text-xs text-pink-200/70">
+                      <div className="rounded-xl border border-[#22D3EE]/15 bg-[#071923]/70 p-3.5">
+                        <p className="flex items-center gap-1.5 text-xs text-[#E6FAFF]/70">
                           <Users
-                            className="h-3.5 w-3.5 text-rose-300"
+                            className="h-3.5 w-3.5 text-[#22D3EE]"
                             aria-hidden="true"
                           />
                           Followers
                         </p>
-                        <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-white">
+                        <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-[#E6FAFF]">
                           {data.stats.followers}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-pink-200/12 bg-pink-200/[0.04] p-3.5">
-                        <p className="flex items-center gap-1.5 text-xs text-pink-200/70">
+                      <div className="rounded-xl border border-[#22D3EE]/15 bg-[#071923]/70 p-3.5">
+                        <p className="flex items-center gap-1.5 text-xs text-[#E6FAFF]/70">
                           <GitFork
-                            className="h-3.5 w-3.5 text-fuchsia-300"
+                            className="h-3.5 w-3.5 text-[#5EEAD4]"
                             aria-hidden="true"
                           />
                           Following
                         </p>
-                        <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-white">
+                        <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-[#E6FAFF]">
                           {data.stats.following}
                         </p>
                       </div>
@@ -288,7 +288,7 @@ export function GitHubSection() {
                       href={data.user.htmlUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-pink-200/20 bg-pink-200/[0.06] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-pink-300/50 hover:bg-pink-300/15"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#22D3EE]/25 bg-[#071923]/80 px-4 py-2.5 text-xs font-semibold text-[#E6FAFF] transition-colors hover:border-[#5EEAD4]/60 hover:bg-[#22D3EE]/15"
                     >
                       View GitHub Profile
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -304,20 +304,20 @@ export function GitHubSection() {
                   <div className="glass-panel rounded-3xl p-6 sm:p-7">
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-white">
+                        <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#E6FAFF]">
                           Recent Public Event Graph (Last 12 Weeks)
                         </h3>
-                        <p className="mt-0.5 text-xs text-pink-100/70">
+                        <p className="mt-0.5 text-xs text-[#E6FAFF]/70">
                           Derived from live GitHub public events API (
                           {data.stats.recentPublicEvents} recent public events)
                         </p>
                       </div>
-                      <div className="flex items-center gap-1.5 text-[11px] text-pink-200/70">
+                      <div className="flex items-center gap-1.5 text-[11px] text-[#E6FAFF]/70">
                         <span>Less</span>
-                        <span className="h-3 w-3 rounded-sm border border-pink-200/15 bg-pink-200/[0.06]" />
-                        <span className="h-3 w-3 rounded-sm border border-pink-300/35 bg-pink-400/30" />
-                        <span className="h-3 w-3 rounded-sm border border-pink-200/45 bg-pink-300/55" />
-                        <span className="h-3 w-3 rounded-sm border border-pink-100/70 bg-pink-200/90" />
+                        <span className="h-3 w-3 rounded-sm border border-[#22D3EE]/15 bg-[#E6FAFF]/[0.06]" />
+                        <span className="h-3 w-3 rounded-sm border border-[#22D3EE]/45 bg-[#22D3EE]/35" />
+                        <span className="h-3 w-3 rounded-sm border border-[#5EEAD4]/60 bg-[#5EEAD4]/60" />
+                        <span className="h-3 w-3 rounded-sm border border-[#E6FAFF]/70 bg-[#22D3EE]/95" />
                         <span>More</span>
                       </div>
                     </div>
@@ -345,12 +345,12 @@ export function GitHubSection() {
                 {/* Public Repositories */}
                 <ScrollReveal delay={0.1}>
                   <div className="glass-panel rounded-3xl p-6 sm:p-7">
-                    <h3 className="mb-5 font-[family-name:var(--font-display)] text-base font-bold text-white">
+                    <h3 className="mb-5 font-[family-name:var(--font-display)] text-base font-bold text-[#E6FAFF]">
                       Public Repositories
                     </h3>
 
                     {data.repos.length === 0 ? (
-                      <p className="text-sm text-pink-100/70">
+                      <p className="text-sm text-[#E6FAFF]/70">
                         No public repositories found for this GitHub account yet.
                       </p>
                     ) : (
@@ -361,40 +361,40 @@ export function GitHubSection() {
                             href={repo.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group flex flex-col justify-between rounded-2xl border border-pink-200/12 bg-pink-200/[0.03] p-4 transition-all hover:border-pink-300/45 hover:bg-pink-200/[0.07]"
+                            className="group flex flex-col justify-between rounded-2xl border border-[#22D3EE]/15 bg-[#071923]/65 p-4 transition-all hover:border-[#5EEAD4]/55 hover:bg-[#0D2935]"
                           >
                             <div>
                               <div className="flex items-center justify-between gap-2">
-                                <span className="truncate font-mono text-sm font-semibold text-pink-50 group-hover:text-pink-200">
+                                <span className="truncate font-mono text-sm font-semibold text-[#E6FAFF] group-hover:text-[#22D3EE]">
                                   {repo.name}
                                 </span>
                                 <ExternalLink
-                                  className="h-3.5 w-3.5 shrink-0 text-pink-200/50 group-hover:text-pink-200"
+                                  className="h-3.5 w-3.5 shrink-0 text-[#E6FAFF]/50 group-hover:text-[#5EEAD4]"
                                   aria-hidden="true"
                                 />
                               </div>
-                              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-pink-100/70">
+                              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#E6FAFF]/70">
                                 {repo.description ||
                                   "Public repository on GitHub."}
                               </p>
                             </div>
 
-                            <div className="mt-3.5 flex items-center gap-4 font-mono text-[11px] text-pink-200/70">
+                            <div className="mt-3.5 flex items-center gap-4 font-mono text-[11px] text-[#E6FAFF]/70">
                               {repo.language && (
-                                <span className="text-pink-300">
+                                <span className="text-[#5EEAD4]">
                                   {repo.language}
                                 </span>
                               )}
                               <span className="inline-flex items-center gap-1">
                                 <Star
-                                  className="h-3 w-3 text-amber-300"
+                                  className="h-3 w-3 text-[#22D3EE]"
                                   aria-hidden="true"
                                 />
                                 {repo.stars}
                               </span>
                               <span className="inline-flex items-center gap-1">
                                 <GitFork
-                                  className="h-3 w-3 text-rose-300"
+                                  className="h-3 w-3 text-[#5EEAD4]"
                                   aria-hidden="true"
                                 />
                                 {repo.forks}
@@ -417,14 +417,14 @@ export function GitHubSection() {
             <div className="glass-panel rounded-3xl p-7 sm:p-8">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex items-start gap-4">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-pink-300/35 bg-pink-300/15 text-pink-200">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#22D3EE]/35 bg-[#22D3EE]/15 text-[#22D3EE]">
                     <AlertCircle className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-white">
+                    <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#E6FAFF]">
                       Live GitHub Telemetry Unavailable
                     </h3>
-                    <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-pink-100/75">
+                    <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#E6FAFF]/75">
                       {data.message} No fabricated statistics are displayed.
                     </p>
                   </div>
@@ -434,7 +434,7 @@ export function GitHubSection() {
                   <button
                     type="button"
                     onClick={() => triggerFetch(activeUsername)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-pink-200/20 bg-pink-200/[0.06] px-4 py-2 text-xs font-semibold text-white hover:border-pink-300/50"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#22D3EE]/25 bg-[#071923] px-4 py-2 text-xs font-semibold text-[#E6FAFF] hover:border-[#5EEAD4]/60"
                   >
                     <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                     Retry
@@ -443,7 +443,7 @@ export function GitHubSection() {
                     href={`https://github.com/${encodeURIComponent(activeUsername)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-pink-300/20 px-4 py-2 text-xs font-semibold text-pink-100 ring-1 ring-inset ring-pink-300/35"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#22D3EE]/20 px-4 py-2 text-xs font-semibold text-[#E6FAFF] ring-1 ring-inset ring-[#22D3EE]/40"
                   >
                     Open GitHub
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -459,13 +459,13 @@ export function GitHubSection() {
           {github.openSourceHighlights.map((item, idx) => (
             <ScrollReveal key={item.title} delay={idx * 0.05}>
               <div className="glass-panel glass-panel-hover h-full rounded-2xl p-6">
-                <p className="font-mono text-xs text-pink-300">
+                <p className="font-mono text-xs text-[#5EEAD4]">
                   0{idx + 1} / FEATURED WORK
                 </p>
-                <h4 className="mt-2.5 font-[family-name:var(--font-display)] text-base font-semibold text-white">
+                <h4 className="mt-2.5 font-[family-name:var(--font-display)] text-base font-semibold text-[#E6FAFF]">
                   {item.title}
                 </h4>
-                <p className="mt-2.5 text-sm leading-relaxed text-pink-100/75">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#E6FAFF]/75">
                   {item.description}
                 </p>
               </div>

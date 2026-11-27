@@ -19,24 +19,24 @@ const ACCENT_STYLES: Record<
   { border: string; badge: string; glow: string }
 > = {
   pink: {
-    border: "hover:border-pink-300/45",
-    badge: "border-pink-300/30 bg-pink-300/15 text-pink-200",
-    glow: "from-pink-300/15",
+    border: "hover:border-[#22D3EE]/50",
+    badge: "border-[#22D3EE]/35 bg-[#22D3EE]/15 text-[#22D3EE]",
+    glow: "from-[#22D3EE]/15",
   },
   rose: {
-    border: "hover:border-rose-300/45",
-    badge: "border-rose-300/30 bg-rose-300/15 text-rose-200",
-    glow: "from-rose-300/15",
+    border: "hover:border-[#5EEAD4]/50",
+    badge: "border-[#5EEAD4]/35 bg-[#5EEAD4]/15 text-[#5EEAD4]",
+    glow: "from-[#5EEAD4]/15",
   },
   fuchsia: {
-    border: "hover:border-fuchsia-300/45",
-    badge: "border-fuchsia-300/30 bg-fuchsia-300/15 text-fuchsia-200",
-    glow: "from-fuchsia-300/15",
+    border: "hover:border-[#22D3EE]/50",
+    badge: "border-[#22D3EE]/35 bg-[#22D3EE]/15 text-[#22D3EE]",
+    glow: "from-[#22D3EE]/15",
   },
   blush: {
-    border: "hover:border-pink-200/45",
-    badge: "border-pink-200/30 bg-pink-200/15 text-pink-100",
-    glow: "from-pink-200/15",
+    border: "hover:border-[#5EEAD4]/50",
+    badge: "border-[#5EEAD4]/35 bg-[#5EEAD4]/15 text-[#5EEAD4]",
+    glow: "from-[#5EEAD4]/15",
   },
 };
 
@@ -53,9 +53,9 @@ export function SkillsSection() {
         />
 
         <ScrollReveal className="mb-10">
-          <div className="inline-flex items-center gap-2.5 rounded-xl border border-pink-200/15 bg-pink-200/[0.05] px-4 py-2.5 text-xs text-pink-100/80">
+          <div className="inline-flex items-center gap-2.5 rounded-xl border border-[#22D3EE]/20 bg-[#0D2935]/80 px-4 py-2.5 text-xs text-[#E6FAFF]/80">
             <SlidersHorizontal
-              className="h-3.5 w-3.5 text-pink-300"
+              className="h-3.5 w-3.5 text-[#22D3EE]"
               aria-hidden="true"
             />
             <span>{skills.editableNotice}</span>
@@ -79,10 +79,10 @@ export function SkillsSection() {
 
                   <div className="relative mb-6 flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-white">
+                      <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-[#E6FAFF]">
                         {category.title}
                       </h3>
-                      <p className="mt-1.5 text-sm text-pink-100/70">
+                      <p className="mt-1.5 text-sm text-[#E6FAFF]/70">
                         {category.description}
                       </p>
                     </div>
@@ -99,21 +99,21 @@ export function SkillsSection() {
                         key={skill.name}
                         whileHover={{ y: -2 }}
                         transition={{ duration: 0.18 }}
-                        className="group flex items-center justify-between gap-3 rounded-xl border border-pink-200/10 bg-[#120a17]/90 px-4 py-3.5 transition-colors hover:border-pink-300/35 hover:bg-[#1c1023]"
+                        className="group flex items-center justify-between gap-3 rounded-xl border border-[#22D3EE]/15 bg-[#071923]/85 px-4 py-3.5 transition-colors hover:border-[#5EEAD4]/45 hover:bg-[#0D2935]"
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <SkillGlyph iconKey={skill.iconKey} />
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-pink-50">
+                            <p className="truncate text-sm font-semibold text-[#E6FAFF]">
                               {skill.name}
                             </p>
                             {skill.proficiency ? (
-                              <p className="truncate font-mono text-[11px] text-pink-300">
+                              <p className="truncate font-mono text-[11px] text-[#22D3EE]">
                                 {skill.proficiency}
                               </p>
                             ) : (
                               skill.focus && (
-                                <p className="truncate font-mono text-[11px] text-pink-200/60">
+                                <p className="truncate font-mono text-[11px] text-[#5EEAD4]/80">
                                   {skill.focus}
                                 </p>
                               )

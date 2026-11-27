@@ -27,26 +27,26 @@ export function PageLoader() {
           aria-hidden="true"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.35, ease: "easeOut" } }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0a060c]"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#071923]"
         >
           <div className="flex flex-col items-center gap-4">
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-pink-300/35 bg-[#160d19] shadow-[0_0_40px_rgba(249,168,212,0.28)]"
+              className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-[#22D3EE]/35 bg-[#0D2935] shadow-[0_0_40px_rgba(34,211,238,0.28)]"
             >
-              <span className="font-mono text-lg font-bold tracking-wider text-pink-200">
+              <span className="font-mono text-lg font-bold tracking-wider text-[#E6FAFF]">
                 {portfolioConfig.profile.brandMonogram}
               </span>
-              <span className="absolute -inset-px rounded-2xl border border-rose-300/20" />
+              <span className="absolute -inset-px rounded-2xl border border-[#5EEAD4]/25" />
             </motion.div>
-            <div className="h-0.5 w-28 overflow-hidden rounded-full bg-pink-950/60">
+            <div className="h-0.5 w-28 overflow-hidden rounded-full bg-[#0D2935]">
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: "0%" }}
                 transition={{ duration: 0.45, ease: "easeInOut" }}
-                className="h-full w-full bg-gradient-to-r from-pink-200 via-pink-300 to-rose-300"
+                className="h-full w-full bg-gradient-to-r from-[#22D3EE] to-[#5EEAD4]"
               />
             </div>
           </div>

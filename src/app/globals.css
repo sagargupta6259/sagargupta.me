@@ -1,14 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a060c;
-  --surface: #130b16;
-  --surface-elevated: #1c1020;
-  --foreground: #fdf2f8;
-  --muted: #d8b4cb;
-  --accent-pink: #f9a8d4;
-  --accent-blush: #fbcfe8;
-  --accent-rose: #fda4af;
+  --background: #071923;
+  --surface: #0d2935;
+  --surface-elevated: #113443;
+  --foreground: #e6faff;
+  --muted: rgba(230, 250, 255, 0.72);
+  --accent-cyan: #22d3ee;
+  --accent-mint: #5eead4;
 }
 
 @theme inline {
@@ -32,31 +31,31 @@ body {
 }
 
 ::selection {
-  background: rgba(249, 168, 212, 0.3);
-  color: #fff1f2;
+  background: rgba(34, 211, 238, 0.28);
+  color: #e6faff;
 }
 
-/* Subtle engineering grid background in light-pink tint */
+/* Clean technical AI/ML grid */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(249, 168, 212, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(249, 168, 212, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 234, 212, 0.05) 1px, transparent 1px);
   background-size: 52px 52px;
 }
 
-/* Light-pink tinted glassmorphism surface */
+/* #0D2935 Glassmorphism surface */
 .glass-panel {
   background: linear-gradient(
     180deg,
-    rgba(28, 16, 32, 0.78) 0%,
-    rgba(16, 9, 19, 0.88) 100%
+    rgba(13, 41, 53, 0.84) 0%,
+    rgba(7, 25, 35, 0.92) 100%
   );
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(249, 168, 212, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.16);
   box-shadow:
-    inset 0 1px 0 0 rgba(251, 207, 232, 0.1),
-    0 20px 50px -20px rgba(0, 0, 0, 0.78);
+    inset 0 1px 0 0 rgba(230, 250, 255, 0.08),
+    0 20px 50px -20px rgba(2, 10, 16, 0.85);
 }
 
 .glass-panel-hover {
@@ -67,36 +66,37 @@ body {
 }
 
 .glass-panel-hover:hover {
-  border-color: rgba(249, 168, 212, 0.42);
+  border-color: rgba(34, 211, 238, 0.45);
   box-shadow:
-    inset 0 1px 0 0 rgba(251, 207, 232, 0.18),
-    0 24px 60px -24px rgba(244, 114, 182, 0.25);
+    inset 0 1px 0 0 rgba(94, 234, 212, 0.18),
+    0 24px 60px -24px rgba(34, 211, 238, 0.24);
 }
 
 .gradient-text {
-  background: linear-gradient(120deg, #fff1f2 10%, #fbcfe8 48%, #f472b6 95%);
+  background: linear-gradient(120deg, #e6faff 10%, #5eead4 52%, #22d3ee 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Custom sleek light-pink scrollbar */
+/* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a060c;
+  background: #071923;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #4a2545;
+  background: #0d2935;
   border-radius: 9999px;
+  border: 1px solid rgba(34, 211, 238, 0.25);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9d4edd;
+  background: #164457;
 }
 
 @media (prefers-reduced-motion: reduce) {

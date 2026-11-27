@@ -70,10 +70,10 @@ export function ExperienceSection() {
                   key={option}
                   type="button"
                   onClick={() => setFilter(option)}
-                  className={`rounded-xl border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 sm:text-sm ${
+                  className={`rounded-xl border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] sm:text-sm ${
                     active
-                      ? "border-pink-300/55 bg-pink-300/20 text-pink-100"
-                      : "border-pink-200/15 bg-pink-200/[0.04] text-pink-100/65 hover:border-pink-300/35 hover:text-white"
+                      ? "border-[#22D3EE]/60 bg-[#22D3EE]/20 text-[#E6FAFF]"
+                      : "border-[#22D3EE]/20 bg-[#0D2935]/70 text-[#E6FAFF]/70 hover:border-[#5EEAD4]/50 hover:text-[#E6FAFF]"
                   }`}
                 >
                   {option}
@@ -87,7 +87,7 @@ export function ExperienceSection() {
         <div className="relative pl-6 sm:pl-12">
           <div
             aria-hidden="true"
-            className="absolute top-2 bottom-2 left-[11px] w-px bg-gradient-to-b from-pink-300/65 via-rose-300/45 to-transparent sm:left-[19px]"
+            className="absolute top-2 bottom-2 left-[11px] w-px bg-gradient-to-b from-[#22D3EE]/70 via-[#5EEAD4]/50 to-transparent sm:left-[19px]"
           />
 
           <div className="space-y-7">
@@ -107,7 +107,7 @@ export function ExperienceSection() {
                     {/* Timeline Node */}
                     <span
                       aria-hidden="true"
-                      className="absolute top-7 -left-6 flex h-6 w-6 items-center justify-center rounded-full border border-pink-300/60 bg-[#140b18] text-pink-200 shadow-[0_0_16px_rgba(249,168,212,0.4)] sm:-left-12 sm:h-10 sm:w-10"
+                      className="absolute top-7 -left-6 flex h-6 w-6 items-center justify-center rounded-full border border-[#22D3EE]/65 bg-[#0D2935] text-[#5EEAD4] shadow-[0_0_16px_rgba(34,211,238,0.4)] sm:-left-12 sm:h-10 sm:w-10"
                     >
                       <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </span>
@@ -115,22 +115,22 @@ export function ExperienceSection() {
                     <div className="glass-panel glass-panel-hover rounded-3xl p-7">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full border border-pink-300/30 bg-pink-300/15 px-3 py-0.5 font-mono text-xs text-pink-200">
+                          <span className="rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/15 px-3 py-0.5 font-mono text-xs text-[#5EEAD4]">
                             {item.category}
                           </span>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-pink-200/75">
+                        <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-[#E6FAFF]/75">
                           <span className="inline-flex items-center gap-1.5">
                             <Calendar
-                              className="h-3.5 w-3.5 text-pink-300"
+                              className="h-3.5 w-3.5 text-[#22D3EE]"
                               aria-hidden="true"
                             />
                             {item.period}
                           </span>
                           <span className="inline-flex items-center gap-1.5">
                             <MapPin
-                              className="h-3.5 w-3.5 text-rose-300"
+                              className="h-3.5 w-3.5 text-[#5EEAD4]"
                               aria-hidden="true"
                             />
                             {item.location}
@@ -138,13 +138,13 @@ export function ExperienceSection() {
                         </div>
                       </div>
 
-                      <h3 className="mt-4 font-[family-name:var(--font-display)] text-lg font-bold text-white sm:text-xl">
+                      <h3 className="mt-4 font-[family-name:var(--font-display)] text-lg font-bold text-[#E6FAFF] sm:text-xl">
                         {item.title}
                       </h3>
-                      <p className="mt-1 text-sm font-medium text-pink-200">
+                      <p className="mt-1 text-sm font-medium text-[#5EEAD4]">
                         {item.organization}
                       </p>
-                      <p className="mt-3.5 text-sm leading-relaxed text-pink-100/75">
+                      <p className="mt-3.5 text-sm leading-relaxed text-[#E6FAFF]/75">
                         {item.description}
                       </p>
 
@@ -152,7 +152,7 @@ export function ExperienceSection() {
                         {item.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-lg border border-pink-200/12 bg-pink-200/[0.05] px-2.5 py-1 font-mono text-[11px] text-pink-100/85"
+                            className="rounded-lg border border-[#22D3EE]/15 bg-[#071923]/75 px-2.5 py-1 font-mono text-[11px] text-[#E6FAFF]/85"
                           >
                             {tag}
                           </span>

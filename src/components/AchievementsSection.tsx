@@ -45,34 +45,34 @@ export function AchievementsSection() {
                 <article className="glass-panel glass-panel-hover flex h-full flex-col justify-between rounded-3xl p-7">
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-pink-300/30 bg-pink-300/15 text-pink-200">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#22D3EE]/35 bg-[#22D3EE]/15 text-[#22D3EE]">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="rounded-full border border-pink-300/30 bg-pink-300/15 px-3 py-1 font-mono text-[11px] text-pink-200">
+                      <span className="rounded-full border border-[#5EEAD4]/35 bg-[#5EEAD4]/15 px-3 py-1 font-mono text-[11px] text-[#5EEAD4]">
                         {item.statusLabel}
                       </span>
                     </div>
 
-                    <p className="mt-5 font-mono text-xs uppercase tracking-wider text-rose-200">
+                    <p className="mt-5 font-mono text-xs uppercase tracking-wider text-[#5EEAD4]">
                       {item.category}
                     </p>
-                    <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-lg font-bold text-white">
+                    <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-lg font-bold text-[#E6FAFF]">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-xs font-medium text-pink-200/85">
+                    <p className="mt-1 text-xs font-medium text-[#22D3EE]">
                       {item.subtitle}
                     </p>
-                    <p className="mt-3.5 text-sm leading-relaxed text-pink-100/75">
+                    <p className="mt-3.5 text-sm leading-relaxed text-[#E6FAFF]/75">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 border-t border-pink-200/12 pt-4">
+                  <div className="mt-6 border-t border-[#22D3EE]/15 pt-4">
                     <a
                       href={item.href}
                       target={item.external ? "_blank" : undefined}
                       rel={item.external ? "noopener noreferrer" : undefined}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-200 transition-colors hover:text-white"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5EEAD4] transition-colors hover:text-[#22D3EE]"
                     >
                       {item.linkLabel}
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

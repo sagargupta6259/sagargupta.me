@@ -7,14 +7,12 @@ interface PaletteColor {
   rgb: string;
 }
 
-const PINK_COSMOS_PALETTE: PaletteColor[] = [
-  { rgb: "251, 207, 232" }, // light pink (pink-200)
-  { rgb: "249, 168, 212" }, // pastel pink (pink-300)
-  { rgb: "244, 114, 182" }, // rose pink (pink-400)
-  { rgb: "253, 164, 175" }, // soft rose (rose-300)
-  { rgb: "245, 208, 254" }, // soft lavender pink (fuchsia-200)
-  { rgb: "254, 205, 211" }, // blush pink (rose-200)
-  { rgb: "255, 228, 230" }, // pale pearl pink (rose-100)
+const TECH_CYAN_PALETTE: PaletteColor[] = [
+  { rgb: "34, 211, 238" },  // #22D3EE
+  { rgb: "94, 234, 212" },  // #5EEAD4
+  { rgb: "230, 250, 255" }, // #E6FAFF
+  { rgb: "56, 189, 248" },  // sky-cyan bridge
+  { rgb: "45, 212, 191" },  // teal-mint bridge
 ];
 
 interface Star {
@@ -100,8 +98,8 @@ function drawStarSigil(
 }
 
 /**
- * Full-screen fixed background animation that runs smoothly behind the Hero
- * AND every lower section of the website as the user scrolls.
+ * Full-screen fixed background animation in the #071923 / #0D2935 / #22D3EE / #5EEAD4 / #E6FAFF
+ * palette running smoothly behind the Hero and every lower section.
  */
 export function AmbientCosmosBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -147,8 +145,8 @@ export function AmbientCosmosBackground() {
         depth: 0.3 + Math.random() * 0.9,
         tint:
           i % 3 === 0
-            ? PINK_COSMOS_PALETTE[i % PINK_COSMOS_PALETTE.length].rgb
-            : "253, 242, 248",
+            ? TECH_CYAN_PALETTE[i % TECH_CYAN_PALETTE.length].rgb
+            : "230, 250, 255",
       }));
 
       const particleCount = width < 768 ? 50 : 96;
@@ -158,7 +156,7 @@ export function AmbientCosmosBackground() {
         vx: (0.16 + Math.random() * 0.34) * (i % 3 === 0 ? -1 : 1),
         vy: -0.1 - Math.random() * 0.24,
         size: 1.1 + Math.random() * 2.0,
-        colorIdx: i % PINK_COSMOS_PALETTE.length,
+        colorIdx: i % TECH_CYAN_PALETTE.length,
         phase: Math.random() * Math.PI * 2,
         hasTail: i % 2 === 0,
       }));
@@ -180,7 +178,7 @@ export function AmbientCosmosBackground() {
         speed: 0.32 + (i % 4) * 0.08,
         phase: i * 1.1,
         size: width < 640 ? 9 : 12,
-        colorIdx: i % PINK_COSMOS_PALETTE.length,
+        colorIdx: i % TECH_CYAN_PALETTE.length,
       }));
     };
 
@@ -200,7 +198,7 @@ export function AmbientCosmosBackground() {
 
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Full-screen twinkling pink-pearl stars
+      // 1. Full-screen twinkling stars
       for (const s of stars) {
         const twinkle =
           0.2 + 0.6 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
@@ -219,10 +217,10 @@ export function AmbientCosmosBackground() {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
 
-      // 2. Wide, edge-to-edge light-pink aurora waves across the entire viewport
+      // 2. Wide edge-to-edge #22D3EE / #5EEAD4 aurora waves
       const waveCount = 6;
       for (let w = 0; w < waveCount; w++) {
-        const elem = PINK_COSMOS_PALETTE[w % PINK_COSMOS_PALETTE.length];
+        const elem = TECH_CYAN_PALETTE[w % TECH_CYAN_PALETTE.length];
         const baseY = height * (0.14 + (w / (waveCount - 1)) * 0.72);
         const amp = height * (0.04 + (w % 3) * 0.018);
         const freq = 0.002 + (w % 3) * 0.0006;
@@ -252,14 +250,13 @@ export function AmbientCosmosBackground() {
         ctx.stroke();
       }
 
-      // 3. Large outer peripheral light-pink cosmic rings
+      // 3. Large outer peripheral rings
       const cx = width * 0.5 + smoothX * 0.45;
       const cy = height * 0.5 + smoothY * 0.45;
       const outerR = Math.max(width, height) * 0.45;
       for (let rIdx = 0; rIdx < 3; rIdx++) {
         const radius = outerR * (0.78 + rIdx * 0.13);
-        const elem =
-          PINK_COSMOS_PALETTE[(rIdx * 2) % PINK_COSMOS_PALETTE.length];
+        const elem = TECH_CYAN_PALETTE[rIdx % TECH_CYAN_PALETTE.length];
         ctx.beginPath();
         ctx.arc(
           cx,
@@ -273,7 +270,7 @@ export function AmbientCosmosBackground() {
         ctx.stroke();
       }
 
-      // 4. Full-screen drifting particles + trails + subtle constellation links
+      // 4. Full-screen drifting particles + trails + constellation links
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.x += p.vx;
@@ -284,7 +281,7 @@ export function AmbientCosmosBackground() {
         if (p.y < -20) p.y = height + 20;
         if (p.y > height + 20) p.y = -20;
 
-        const elem = PINK_COSMOS_PALETTE[p.colorIdx];
+        const elem = TECH_CYAN_PALETTE[p.colorIdx];
         const pulse = 0.42 + 0.45 * Math.sin(t * 1.5 + p.phase);
         const px = p.x + smoothX * 0.4;
         const py = p.y + smoothY * 0.4;
@@ -324,10 +321,10 @@ export function AmbientCosmosBackground() {
         }
       }
 
-      // 5. Peripheral floating sigils across the whole screen
+      // 5. Peripheral floating sigils
       for (let i = 0; i < sigils.length; i++) {
         const sg = sigils[i];
-        const elem = PINK_COSMOS_PALETTE[sg.colorIdx];
+        const elem = TECH_CYAN_PALETTE[sg.colorIdx];
         const sx =
           width * sg.xFrac +
           Math.sin(t * sg.speed + sg.phase) * sg.driftX +
@@ -361,11 +358,11 @@ export function AmbientCosmosBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Light-pink ambient corner glows across the entire scrollable experience */}
-      <div className="absolute -top-32 -left-24 h-[540px] w-[540px] rounded-full bg-pink-300/14 blur-[155px]" />
-      <div className="absolute top-1/3 -right-24 h-[560px] w-[560px] rounded-full bg-rose-300/14 blur-[155px]" />
-      <div className="absolute -bottom-32 left-1/3 h-[500px] w-[620px] rounded-full bg-fuchsia-300/10 blur-[160px]" />
-      <div className="bg-grid-pattern absolute inset-0 opacity-35" />
+      {/* Ambient #22D3EE / #5EEAD4 / #0D2935 glows across the full page */}
+      <div className="absolute -top-32 -left-24 h-[540px] w-[540px] rounded-full bg-[#22D3EE]/12 blur-[155px]" />
+      <div className="absolute top-1/3 -right-24 h-[560px] w-[560px] rounded-full bg-[#5EEAD4]/10 blur-[155px]" />
+      <div className="absolute -bottom-32 left-1/3 h-[500px] w-[620px] rounded-full bg-[#0D2935]/70 blur-[160px]" />
+      <div className="bg-grid-pattern absolute inset-0 opacity-40" />
 
       {!prefersReduced && (
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
