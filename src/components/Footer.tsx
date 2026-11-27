@@ -2,11 +2,6 @@ import { ArrowUp, Terminal } from "lucide-react";
 import { SocialIcon } from "@/components/ui/TechIcon";
 import { portfolioConfig } from "@/data/portfolio";
 
-async function CopyrightYear() {
-  "use cache";
-  return <span>{new Date().getFullYear()}</span>;
-}
-
 export function Footer() {
   const { profile, navigation } = portfolioConfig;
 
@@ -64,7 +59,7 @@ export function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-4 border-t border-white/[0.06] pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>
-            © <CopyrightYear /> {profile.name}. Built with Next.js,
+            © 2026 {profile.name}. Built with Next.js,
             TypeScript, Tailwind CSS &amp; Framer Motion.
           </p>
 

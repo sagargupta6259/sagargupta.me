@@ -43,3 +43,6 @@ next-env.d.ts
 # agent skill tooling
 .agents/
 skills-lock.json
+/dist/
+.vinext/
+.cloudflare/

@@ -97,7 +97,12 @@ export function ContactSection() {
         body: JSON.stringify(form),
       });
 
-      const result = await response.json();
+      const result = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+        message?: string;
+        fieldErrors?: Record<string, string>;
+      };
 
       if (!response.ok || !result.ok) {
         if (result.fieldErrors) {

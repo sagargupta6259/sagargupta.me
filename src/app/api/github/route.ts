@@ -86,7 +86,6 @@ export async function GET(request: NextRequest) {
     const [userRes, reposRes, eventsRes] = await Promise.all([
       fetch(`https://api.github.com/users/${encodeURIComponent(rawUsername)}`, {
         headers,
-        next: { revalidate: 300 },
       }),
       fetch(
         `https://api.github.com/users/${encodeURIComponent(
@@ -94,7 +93,6 @@ export async function GET(request: NextRequest) {
         )}/repos?sort=updated&per_page=100&type=owner`,
         {
           headers,
-          next: { revalidate: 300 },
         }
       ),
       fetch(
@@ -103,7 +101,6 @@ export async function GET(request: NextRequest) {
         )}/events/public?per_page=100`,
         {
           headers,
-          next: { revalidate: 300 },
         }
       ),
     ]);
@@ -167,29 +164,36 @@ export async function GET(request: NextRequest) {
 
     const activityWeeks = buildRecentActivityGrid(events);
 
-    return Response.json({
-      available: true,
-      username: user.login,
-      user: {
-        login: user.login,
-        name: user.name ?? user.login,
-        avatarUrl: user.avatar_url,
-        htmlUrl: user.html_url,
-        bio: user.bio,
-        location: user.location,
-        company: user.company,
+    return Response.json(
+      {
+        available: true,
+        username: user.login,
+        user: {
+          login: user.login,
+          name: user.name ?? user.login,
+          avatarUrl: user.avatar_url,
+          htmlUrl: user.html_url,
+          bio: user.bio,
+          location: user.location,
+          company: user.company,
+        },
+        stats: {
+          publicRepos: user.public_repos,
+          followers: user.followers,
+          following: user.following,
+          totalStars,
+          totalForks,
+          recentPublicEvents: events.length,
+        },
+        repos: featuredRepos,
+        activityWeeks,
       },
-      stats: {
-        publicRepos: user.public_repos,
-        followers: user.followers,
-        following: user.following,
-        totalStars,
-        totalForks,
-        recentPublicEvents: events.length,
-      },
-      repos: featuredRepos,
-      activityWeeks,
-    });
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        },
+      }
+    );
   } catch {
     return Response.json({
       available: false,
