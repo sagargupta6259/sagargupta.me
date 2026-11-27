@@ -192,9 +192,9 @@ export const portfolioConfig: PortfolioConfig = {
     email: "hello@sagargupta.me",
     resumeUrl: "/resume.pdf",
     resumeFileName: "Sagar_Gupta_Resume.pdf",
-    profileImage: "/images/sagar-hero.jpg",
-    aboutImage: "/images/sagar-about.jpg",
-    profileImageAlt: "Portrait of Sagar Gupta",
+    profileImage: "/images/profile-avatar.svg",
+    aboutImage: "/images/profile-avatar.svg",
+    profileImageAlt: "Developer illustration for Sagar Gupta",
     socialLinks: [
       {
         label: "GitHub",

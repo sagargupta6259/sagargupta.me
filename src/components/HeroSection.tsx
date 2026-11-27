@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, Download, MapPin, Sparkles } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { SocialIcon } from "@/components/ui/TechIcon";
@@ -99,112 +98,56 @@ export function HeroSection() {
         </span>
       </div>
 
-      {/* Main Centerpiece: Split Kinetic Name + Sagar's Real Photo + Elemental Vortex */}
-      <div className="relative z-10 mx-auto my-auto flex w-full max-w-6xl flex-col items-center px-4 py-8 sm:px-6 lg:px-8">
-        {/* Split Title + Centerpiece Portrait */}
-        <div className="relative flex w-full flex-col items-center justify-center gap-6 lg:flex-row lg:gap-6">
-          {/* Left Name Wing */}
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="order-2 text-center lg:order-1 lg:flex-1 lg:text-right"
-          >
-            <span className="block font-[family-name:var(--font-cinzel)] text-4xl font-bold tracking-[0.18em] text-transparent bg-gradient-to-b from-amber-100 via-slate-100 to-cyan-200/80 bg-clip-text drop-shadow-[0_0_24px_rgba(34,211,238,0.28)] sm:text-5xl xl:text-6xl">
-              {firstName}
-            </span>
-          </motion.div>
+      {/* Main Centerpiece: Monumental SAGAR GUPTA over Elemental Vortex */}
+      <div className="relative z-10 mx-auto my-auto flex w-full max-w-5xl flex-col items-center px-4 py-12 text-center sm:px-6 lg:px-8">
+        {/* Subtle luminous elemental star divider */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.55 }}
+          className="mb-5 flex items-center gap-3"
+          aria-hidden="true"
+        >
+          <span className="h-px w-12 bg-gradient-to-r from-transparent to-cyan-400/60 sm:w-20" />
+          <span className="inline-flex h-3 w-3 rotate-45 border border-amber-300/80 bg-cyan-300/30 shadow-[0_0_16px_rgba(34,211,238,0.65)]" />
+          <span className="h-px w-12 bg-gradient-to-l from-transparent to-indigo-400/60 sm:w-20" />
+        </motion.div>
 
-          {/* Centerpiece Portrait with Rotating Elemental Ring & Real Photo */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="relative order-1 mx-auto shrink-0 lg:order-2"
-          >
-            {/* Outer rotating prismatic halo */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 rounded-[2.4rem] bg-[conic-gradient(from_0deg,rgba(52,211,153,0.45),rgba(251,191,36,0.4),rgba(168,85,247,0.45),rgba(56,189,248,0.45),rgba(251,113,133,0.4),rgba(52,211,153,0.45))] opacity-70 blur-xl animate-[spin_14s_linear_infinite]"
-            />
+        {/* Monumental Display Name */}
+        <motion.h1
+          initial={{ opacity: 0, y: 18, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-[family-name:var(--font-cinzel)] text-5xl font-bold tracking-[0.18em] sm:text-7xl lg:text-8xl"
+        >
+          <span className="bg-gradient-to-b from-amber-100 via-white to-cyan-200/85 bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(34,211,238,0.35)]">
+            {firstName}
+          </span>
+          <span className="bg-gradient-to-b from-amber-100 via-white to-indigo-200/85 bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(168,85,247,0.35)]">
+            {lastName}
+          </span>
+        </motion.h1>
 
-            <div className="relative h-[300px] w-[235px] overflow-hidden rounded-[2rem] border border-white/20 bg-[#060912] p-1.5 shadow-[0_0_60px_rgba(34,211,238,0.2)] sm:h-[360px] sm:w-[275px]">
-              <div className="relative h-full w-full overflow-hidden rounded-[1.6rem]">
-                <motion.div
-                  animate={
-                    prefersReduced
-                      ? undefined
-                      : { scale: actIndex === 0 ? 1.08 : actIndex === 1 ? 1.04 : 1 }
-                  }
-                  transition={{ duration: 1.4, ease: "easeInOut" }}
-                  className="relative h-full w-full"
-                >
-                  <Image
-                    src={profile.profileImage}
-                    alt={profile.profileImageAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 235px, 275px"
-                    className="object-cover object-[56%_14%]"
-                  />
-                </motion.div>
-
-                {/* Cosmic vignette & rim blend so the photo sits seamlessly inside the dark universe */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,transparent_44%,rgba(4,5,10,0.68)_100%)]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#04050a] via-[#04050a]/55 to-transparent"
-                />
-
-                {/* Bottom portrait caption */}
-                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl border border-white/15 bg-[#060912]/80 px-3 py-1.5 backdrop-blur-md">
-                  <span className="font-mono text-[10px] tracking-widest text-cyan-300">
-                    SAGAR GUPTA
-                  </span>
-                  <span className="font-mono text-[10px] text-amber-200/90">
-                    B.TECH CSE
-                  </span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Name Wing */}
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="order-3 text-center lg:flex-1 lg:text-left"
-          >
-            <span className="block font-[family-name:var(--font-cinzel)] text-4xl font-bold tracking-[0.18em] text-transparent bg-gradient-to-b from-amber-100 via-slate-100 to-indigo-200/80 bg-clip-text drop-shadow-[0_0_24px_rgba(168,85,247,0.28)] sm:text-5xl xl:text-6xl">
-              {lastName}
-            </span>
-          </motion.div>
-        </div>
-
-        {/* Subtitle, Intro, Animated Role & CTAs */}
+        {/* Intro, Role Tagline, Animated Role & CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.15 }}
           className="mt-7 flex max-w-2xl flex-col items-center text-center"
         >
-          <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <p className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-white sm:text-2xl">
             {profile.heroHeadlinePrefix}{" "}
             <span className="gradient-text">{profile.name}.</span>
-          </h1>
+          </p>
 
           <p className="mt-2 font-mono text-xs font-medium tracking-wider text-amber-200/85 sm:text-sm">
             {profile.title}
           </p>
 
           {/* Animated Role Switcher */}
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm font-medium text-slate-200 sm:text-base">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm font-medium text-slate-200 sm:text-base">
             <span className="text-slate-400">Crafting</span>
-            <span className="relative inline-flex h-8 min-w-[220px] items-center justify-center overflow-hidden rounded-lg border border-cyan-400/25 bg-[#090d18]/85 px-3 font-[family-name:var(--font-display)] text-cyan-300 backdrop-blur-md">
+            <span className="relative inline-flex h-8 min-w-[225px] items-center justify-center overflow-hidden rounded-lg border border-cyan-400/25 bg-[#090d18]/85 px-3 font-[family-name:var(--font-display)] text-cyan-300 backdrop-blur-md">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={currentRole}
@@ -214,22 +157,25 @@ export function HeroSection() {
                   transition={{ duration: 0.28, ease: "easeOut" }}
                   className="inline-flex items-center gap-1.5"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+                  <Sparkles
+                    className="h-3.5 w-3.5 text-amber-300"
+                    aria-hidden="true"
+                  />
                   {currentRole}
                 </motion.span>
               </AnimatePresence>
             </span>
           </div>
 
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300/90 sm:text-base">
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-300/90 sm:text-base">
             {profile.heroSummary}
           </p>
 
           {/* CTA Buttons */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(34,211,238,0.3)] transition-all duration-200 hover:scale-[1.03] hover:shadow-[0_0_38px_rgba(34,211,238,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(34,211,238,0.3)] transition-all duration-200 hover:scale-[1.03] hover:shadow-[0_0_38px_rgba(34,211,238,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
               Explore My Work
               <ArrowDownRight
@@ -241,7 +187,7 @@ export function HeroSection() {
             <a
               href={profile.resumeUrl}
               download={profile.resumeFileName}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#090d18]/80 px-6 py-3 text-sm font-semibold text-slate-100 backdrop-blur-md transition-all duration-200 hover:border-amber-300/45 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#090d18]/80 px-6 py-3.5 text-sm font-semibold text-slate-100 backdrop-blur-md transition-all duration-200 hover:border-amber-300/45 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <Download className="h-4 w-4 text-amber-300" aria-hidden="true" />
               Download Resume
@@ -249,7 +195,7 @@ export function HeroSection() {
           </div>
 
           {/* Social Links & Location */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <div className="flex items-center gap-2.5">
               {profile.socialLinks.map((link) => (
                 <a
@@ -280,9 +226,9 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Bottom Cinematic Act Switcher (mirrors the 4-stage elemental sequence) */}
+      {/* Bottom Cinematic Act Switcher */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-4 pt-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {HERO_ACTS.map((act, idx) => {
             const active = idx === actIndex;
             return (
