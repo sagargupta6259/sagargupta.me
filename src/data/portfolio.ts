@@ -204,8 +204,8 @@ export const portfolioConfig: PortfolioConfig = {
       },
       {
         label: "LinkedIn",
-        href: "https://www.linkedin.com/in/sagarkumargupta/",
-        handle: "in/sagarkumargupta",
+        href: "https://www.linkedin.com/in/sagar-kr-gupta-075149415/",
+        handle: "in/sagar-kr-gupta-075149415",
         platform: "linkedin",
       },
       {
@@ -216,8 +216,8 @@ export const portfolioConfig: PortfolioConfig = {
       },
       {
         label: "Instagram",
-        href: "https://www.instagram.com/sagarkumargupta/",
-        handle: "@sagarkumargupta",
+        href: "https://www.instagram.com/devilsagar545/?hl=en",
+        handle: "@devilsagar545",
         platform: "instagram",
       },
     ],
