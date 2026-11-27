@@ -8,12 +8,14 @@ import { GitHubSection } from "@/components/GitHubSection";
 import { HeroSection } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
 import { PageLoader } from "@/components/PageLoader";
+import { AmbientCosmosBackground } from "@/components/ParticleBackground";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { SkillsSection } from "@/components/SkillsSection";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-[#050507] text-slate-100">
+    <div className="relative min-h-screen bg-[#04050a] text-slate-100">
+      <AmbientCosmosBackground />
       <PageLoader />
       <CursorSpotlight />
       <Navbar />

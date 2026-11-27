@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  Cinzel,
   JetBrains_Mono,
   Plus_Jakarta_Sans,
   Space_Grotesk,
@@ -17,6 +18,13 @@ const plusJakarta = Plus_Jakarta_Sans({
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -57,9 +65,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark scroll-smooth antialiased`}
+      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${cinzel.variable} ${jetbrainsMono.variable} dark scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#050507] text-slate-100 selection:bg-cyan-400/25 selection:text-white">
+      <body className="min-h-screen bg-[#04050a] text-slate-100 selection:bg-cyan-400/25 selection:text-white">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

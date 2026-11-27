@@ -55,13 +55,17 @@ export function AboutSection() {
           {/* Left column: Profile Image & Quick Facts */}
           <ScrollReveal className="lg:col-span-5">
             <div className="glass-panel rounded-3xl p-5 sm:p-6">
-              <div className="relative aspect-[4/4] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#070a10]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#070a10]">
                 <Image
-                  src={profile.profileImage}
+                  src={profile.aboutImage}
                   alt={profile.profileImageAlt}
                   fill
                   sizes="(max-width: 1024px) 90vw, 400px"
-                  className="object-cover"
+                  className="object-cover object-top"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507]/70 via-transparent to-transparent"
                 />
               </div>
 

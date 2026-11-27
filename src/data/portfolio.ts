@@ -98,6 +98,7 @@ export interface PortfolioConfig {
     resumeUrl: string;
     resumeFileName: string;
     profileImage: string;
+    aboutImage: string;
     profileImageAlt: string;
     socialLinks: SocialLink[];
   };
@@ -171,8 +172,8 @@ export interface PortfolioConfig {
  */
 export const portfolioConfig: PortfolioConfig = {
   profile: {
-    name: "Sagar Kumar Gupta",
-    brandMonogram: "SKG",
+    name: "Sagar Gupta",
+    brandMonogram: "SG",
     title: "Full Stack Developer | Software Engineer | Open Source Contributor",
     rotatingRoles: [
       "Full Stack Developer",
@@ -188,16 +189,17 @@ export const portfolioConfig: PortfolioConfig = {
       text: "Available for Software Engineering Roles & Collaboration",
     },
     location: "India (Remote & Relocation Ready)",
-    email: "hello@sagarkumargupta.dev",
+    email: "hello@sagargupta.me",
     resumeUrl: "/resume.pdf",
-    resumeFileName: "Sagar_Kumar_Gupta_Resume.pdf",
-    profileImage: "/images/profile-avatar.svg",
-    profileImageAlt: "Developer portrait illustration placeholder for Sagar Kumar Gupta",
+    resumeFileName: "Sagar_Gupta_Resume.pdf",
+    profileImage: "/images/sagar-hero.jpg",
+    aboutImage: "/images/sagar-about.jpg",
+    profileImageAlt: "Portrait of Sagar Gupta",
     socialLinks: [
       {
         label: "GitHub",
-        href: "https://github.com/sagarkumargupta",
-        handle: "@sagarkumargupta",
+        href: "https://github.com/sagargupta6259",
+        handle: "@sagargupta6259",
         platform: "github",
       },
       {
@@ -208,8 +210,8 @@ export const portfolioConfig: PortfolioConfig = {
       },
       {
         label: "Email",
-        href: "mailto:hello@sagarkumargupta.dev",
-        handle: "hello@sagarkumargupta.dev",
+        href: "mailto:hello@sagargupta.me",
+        handle: "hello@sagargupta.me",
         platform: "email",
       },
       {
@@ -451,7 +453,7 @@ export const portfolioConfig: PortfolioConfig = {
     heading: "Live GitHub profile & public repository activity.",
     subtitle:
       "Powered by the official GitHub REST API with graceful fallback when unconfigured or rate-limited. Update github.username in src/data/portfolio.ts anytime.",
-    username: "sagarkumargupta",
+    username: "sagargupta6259",
     openSourceHighlights: [
       {
         title: "Clean Pull Requests & Documentation",
